@@ -1287,13 +1287,21 @@ function prodPanel(title, key, prec, noteExtra){
        : '<p class="prod-name missing">Produit non renseigné</p>') + (noteExtra || '') + '</div>';
 }
 var DISCLAIMER = '<p class="disclaimer">Repères généraux : la FDS et les consignes de l\'unité font foi.</p>';
-function plansHtml(x, title, hint){
-  var plans = Array.isArray(x.plans) ? x.plans.filter(function(p){ return p && p.asset; }) : [];
+function isVuePlan(p){ return /^Vue en plan/.test(p.note || ''); }
+function planList(x, key){
+  var ok = function(p){ return p && p.asset; }, all = Array.isArray(x.plans) ? x.plans.filter(ok) : [];
+  if (key === 'implant') return (Array.isArray(x.implant) ? x.implant.filter(ok) : []).concat(all.filter(isVuePlan));
+  if (key === 'pid') return all.filter(function(p){ return !isVuePlan(p); });
+  return all;
+}
+function plansHtml(x, title, hint, key){
+  var plans = planList(x, key);
   if (!plans.length) return '';
   var isPid = function(p){ return /^[A-Z0-9][A-Z0-9-]{3,}$/.test(p.plan || '') && /\d/.test(p.plan || ''); };
+  var pre = function(p){ return (key === 'implant' || isVuePlan(p)) ? 'Vue en plan ' : (isPid(p) ? 'Extrait du P&amp;ID ' : 'Extrait du '); };
   return '<div class="block"><h3 class="sec-h">' + title + '</h3>' + plans.map(function(p, i){
-    return '<div class="plan-wrap"><button type="button" class="plan-btn" data-zoom="' + esc(p.asset) + '" aria-label="Agrandir l\'extrait du plan ' + esc(p.plan || '') + '"><img src="' + photoUrl(p.asset) + '" alt="' + (isPid(p) ? 'Extrait du P&amp;ID ' : 'Extrait du ') + esc(p.plan || '') + ', ' + esc(x.tag) + '" loading="lazy" onerror="var w=this.closest(\'.plan-wrap\'); if (w) w.hidden=true;"></button>' +
-      '<p class="plan-cap">' + (isPid(p) ? 'Extrait du P&amp;ID ' : 'Extrait du ') + '<b>' + esc(p.plan || '') + '</b>' + (plans.length > 1 ? ' (' + (i + 1) + '/' + plans.length + ')' : '') + ' · <span class="ring"></span> ' + esc(x.tag) + '. ' + (txt(p.hint) ? esc(p.hint) : hint) + '</p>' +
+    return '<div class="plan-wrap"><button type="button" class="plan-btn" data-zoom="' + esc(p.asset) + '" aria-label="Agrandir l\'extrait du plan ' + esc(p.plan || '') + '"><img src="' + photoUrl(p.asset) + '" alt="' + pre(p) + esc(p.plan || '') + ', ' + esc(x.tag) + '" loading="lazy" onerror="var w=this.closest(\'.plan-wrap\'); if (w) w.hidden=true;"></button>' +
+      '<p class="plan-cap">' + pre(p) + '<b>' + esc(p.plan || '') + '</b>' + (plans.length > 1 ? ' (' + (i + 1) + '/' + plans.length + ')' : '') + ' · <span class="ring"></span> ' + esc(x.tag) + '. ' + (txt(p.hint) ? esc(p.hint) : hint) + '</p>' +
       (txt(p.note) ? '<p class="plan-note">' + esc(p.note) + '</p>' : '') + '</div>';
   }).join('') + '</div>';
 }
@@ -1301,11 +1309,13 @@ function plansHtml(x, title, hint){
 function renderValve(v){
   el.dTitle.textContent = v.tag || 'Vanne';
   var failTxt = v.fail && FAIL[v.fail] ? (v.fail === 'RP' ? FAIL.RP : v.fail + ' · ' + FAIL[v.fail]) : '';
-  el.dBody.innerHTML = locPanel(v) + (photoBlock(v, v.tag) || photoAdd(false)) +
+  el.dBody.innerHTML = locPanel(v) +
+    plansHtml(v, 'Sur la vue en plan', 'Touche pour agrandir : la vanne est dans le cadre jaune.', 'implant') +
+    (photoBlock(v, v.tag) || photoAdd(false)) +
     plateHtml(true, v, TYPES[v.type] ? '<span>· ' + TYPES[v.type] + '</span>' : '') +
     '<dl class="facts">' + fact("Position sur manque d'air", failTxt) + fact('Rôle', v.role) + fact('Équipement ou ligne', v.equipement) + fact('Notes', v.notes) + '</dl>' +
     pidLinks(v) +
-    plansHtml(v, 'Plan autour de la vanne', 'Touche pour agrandir : la ligne, les vannes manuelles et les équipements autour.') +
+    plansHtml(v, 'Plan autour de la vanne', 'Touche pour agrandir : la ligne, les vannes manuelles et les équipements autour.', 'pid') +
     linesMore(linesForValve(v), 'Lignes où elle est posée') +
     (v.updatedAt ? '<p class="updated">Mise à jour le ' + fmtDate(v.updatedAt) + '</p>' : '') + delZone(v.tag, !!v.photo);
 }
@@ -1918,7 +1928,7 @@ function loadAll(){
 function refAssets(d){
   var out = [];
   if (d.photo) out.push(String(d.photo));
-  (Array.isArray(d.plans) ? d.plans : []).forEach(function(p){ if (p && p.asset) out.push(String(p.asset)); });
+  (Array.isArray(d.plans) ? d.plans : []).concat(Array.isArray(d.implant) ? d.implant : []).forEach(function(p){ if (p && p.asset) out.push(String(p.asset)); });
   return out;
 }
 function cleanupFiles(){
