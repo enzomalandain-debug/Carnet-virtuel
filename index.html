@@ -73,7 +73,7 @@ h1 .stamp{display:inline-block; background:var(--accent); color:var(--accent-ink
 
 .top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
 .top .wrap{padding-block:4px 10px; display:grid; gap:10px}
-.tabs{display:grid; grid-template-columns:repeat(var(--ntabs,3), minmax(0,1fr)); gap:4px; padding:4px; background:var(--surface); border-radius:10px}
+.tabs{display:grid; grid-template-columns:repeat(var(--ntabs,4), minmax(0,1fr)); gap:4px; padding:4px; background:var(--surface); border-radius:10px}
 .tab{height:40px; border:0; border-radius:7px; background:transparent; font-weight:800; font-size:.92rem; color:var(--muted); display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 4px; min-width:0}
 .tab .n{font-family:var(--f-mono); font-weight:500; font-size:.76rem}
 .tab[aria-selected="true"]{background:var(--raised); color:var(--fg); box-shadow:var(--shadow)}
@@ -407,6 +407,118 @@ select.inp{-webkit-appearance:none; appearance:none; padding-right:36px; backgro
 .top.bare .search, .top.bare .chips{display:none}
 
 @media (prefers-reduced-motion: reduce){ .sheet{animation:none} .plate:active{transform:none} }
+/* ---------- Offsites ---------- */
+#off-view{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.off-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.off-kinds{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0}
+.off-kinds::-webkit-scrollbar{display:none}
+.off-acts{display:flex; gap:8px; flex:none}
+.off-acts .btn{min-height:40px; padding:0 12px}
+.off-acts .btn svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.off-acts .n{font-family:var(--f-mono); background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:0 7px; font-size:.8rem}
+.off-msg{margin:0; color:var(--muted)}
+.off-msg b{color:var(--fg)}
+.off-prev{display:grid; grid-template-columns:minmax(0,1fr); gap:8px}
+.off-prev-head{display:flex; align-items:center; gap:10px; justify-content:space-between; min-width:0}
+.off-prev-head .t{font-family:var(--f-mono); font-weight:800; font-size:1.25rem}
+.off-prev-head .s{color:var(--muted); font-size:.9rem; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.off-prev .mv{height:min(52vh, 330px); border-radius:10px}
+.off-list{display:grid; grid-template-columns:minmax(0,1fr); gap:8px}
+.off-group-h{margin:8px 0 0; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.off-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--raised); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; color:var(--fg); min-height:56px}
+.off-row.hit{border-color:var(--accent-edge); box-shadow:0 0 0 2px var(--accent) inset}
+.off-row .k{flex:none; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; border-radius:5px; padding:3px 6px; background:var(--surface); color:var(--muted)}
+.off-row .k.bac{background:#1C5E98; color:#fff}
+.off-row .k.vanne{background:#B4490F; color:#fff}
+.off-row .k.pompe{background:#55626C; color:#fff}
+.off-row .m{flex:1; min-width:0; display:grid; gap:1px}
+.off-row .tg{font-family:var(--f-mono); font-weight:800; font-size:1.02rem}
+.off-row .sb{color:var(--muted); font-size:.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.off-row .tb{flex:none; width:40px; height:40px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--fg); font-weight:800; font-size:1.2rem; display:inline-flex; align-items:center; justify-content:center}
+.off-row .tb[aria-pressed="true"]{background:var(--accent); border-color:var(--accent-edge); color:var(--accent-ink)}
+.off-more{justify-self:center}
+
+/* Carte */
+.mv{position:relative; overflow:hidden; touch-action:none; background:#fff; border:1.5px solid var(--line); user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.mv-layer{position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform}
+.mv-img{display:block; max-width:none; pointer-events:none}
+.mv-ov{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; fill:none; stroke:none; stroke-width:1}
+.mv-dir{position:absolute; z-index:2; font:800 .66rem/1 var(--f-body); letter-spacing:.1em; color:#121B22; background:rgba(255,255,255,.88); border:1px solid #C3CCD3; border-radius:4px; padding:3px 5px; pointer-events:none}
+.mv-e{top:6px; left:50%; transform:translateX(-50%)}
+.mv-w{bottom:6px; left:50%; transform:translateX(-50%)}
+.mv-n{left:4px; top:50%; transform:translateY(-50%) rotate(-90deg); transform-origin:center}
+.mv-s{right:4px; top:50%; transform:translateY(-50%) rotate(90deg); transform-origin:center}
+.mv-n,.mv-s{margin:0 -10px}
+.mv-ctl{position:absolute; z-index:3; right:8px; bottom:30px; display:grid; gap:6px}
+.mv-ctl button{width:40px; height:40px; border-radius:8px; border:1.5px solid #C3CCD3; background:rgba(250,251,252,.95); color:#121B22; font-size:1.25rem; font-weight:800; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.mv-note{position:absolute; z-index:2; left:8px; top:30px; max-width:70%; font-size:.72rem; color:#55626C; background:rgba(255,255,255,.88); border-radius:4px; padding:2px 5px; pointer-events:none}
+.mv-msg{position:absolute; inset:0; margin:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; color:#55626C; background:rgba(255,255,255,.9); font-weight:700}
+.mv.fixing{outline:3px solid var(--accent); outline-offset:-3px}
+
+/* Fiche */
+#off-dbody .mv{height:min(56vh, 460px); border-radius:10px}
+.off-fix{display:grid; gap:10px; background:var(--accent); color:var(--accent-ink); border-radius:10px; padding:12px 14px; font-weight:700}
+.off-fix .row{display:flex; gap:8px; flex-wrap:wrap}
+.off-fix .btn.ghost{background:rgba(255,255,255,.7)}
+.off-loc{background:var(--raised); border:1.5px solid var(--line); border-left:6px solid var(--accent); border-radius:10px; padding:12px 14px; display:grid; gap:4px}
+.off-loc .k{font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.off-loc .v{font-size:1.15rem; font-weight:700; line-height:1.35}
+.off-facts{margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px}
+.off-facts dt{color:var(--muted); font-size:.88rem}
+.off-facts dd{margin:0; font-weight:700}
+.off-facts dd button{all:unset; cursor:pointer; color:var(--accent-text); text-decoration:underline; font-weight:800; font-family:var(--f-mono)}
+.off-btns{display:flex; flex-wrap:wrap; gap:8px}
+.off-btns .btn{flex:1 1 auto}
+.off-near{display:flex; flex-wrap:wrap; gap:6px}
+.off-near button{border:1.5px solid var(--line); background:var(--raised); color:var(--fg); border-radius:999px; padding:6px 10px; font-family:var(--f-mono); font-weight:800; font-size:.85rem}
+.off-photo img{width:100%; border-radius:10px; display:block}
+.off-edit{display:grid; gap:10px; background:var(--raised); border:1.5px solid var(--line); border-radius:10px; padding:12px}
+.off-edit label{display:grid; gap:4px; font-weight:700; font-size:.9rem}
+.off-edit textarea,.off-edit input,.off-edit select{font:inherit; padding:10px; border:1.5px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg)}
+.off-sec-h{margin:0; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+
+/* Tournée */
+#off-tbody .mv{height:min(50vh, 420px); border-radius:10px}
+.off-opts{display:grid; gap:8px}
+.off-sw{display:flex; align-items:center; gap:10px; font-weight:700}
+.off-sw input{width:22px; height:22px; accent-color:var(--fg)}
+.off-start{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.off-start .lab{font-weight:700}
+.off-stops{display:grid; gap:6px; margin:0; padding:0; list-style:none}
+.off-stop{display:flex; align-items:center; gap:10px; background:var(--raised); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px}
+.off-stop.done{opacity:.55}
+.off-stop .no{flex:none; width:30px; height:30px; border-radius:50%; background:var(--fg); color:var(--bg); font-weight:800; display:inline-flex; align-items:center; justify-content:center; font-family:var(--f-mono)}
+.off-stop .m{flex:1; min-width:0}
+.off-stop .tg{font-family:var(--f-mono); font-weight:800; display:block}
+.off-stop .sb{color:var(--muted); font-size:.84rem; display:block}
+.off-stop .ck{width:26px; height:26px; accent-color:var(--ok); flex:none}
+.off-stop .ib{flex:none; width:34px; height:34px; border-radius:7px; border:1.5px solid var(--line); background:var(--bg); color:var(--fg); font-weight:800}
+.off-saved{display:grid; gap:6px}
+.off-saved .it{display:flex; gap:8px; align-items:center; background:var(--raised); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px}
+.off-saved .it b{flex:1; min-width:0}
+.off-warn{margin:0; font-size:.9rem; color:var(--warn); font-weight:700}
+@media (max-width:420px){ .tabs .tab{font-size:.72rem; letter-spacing:-.01em} }
+.off-src{display:grid; gap:8px}
+.off-src-it{display:grid; gap:6px; background:var(--raised); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px}
+.off-src-it .k,.off-s-cap .k{font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+.off-src-it .q,.off-s-cap .q{font-family:var(--f-mono); font-weight:700; font-size:.95rem; line-height:1.35; overflow-wrap:anywhere}
+.off-src-it .btn{justify-self:start; min-height:38px; padding:0 12px}
+.off-src-n{margin:0; font-size:.86rem; color:var(--muted)}
+.off-s-cap{flex:none; display:grid; gap:4px; padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); background:var(--bg)}
+.off-s-cap .h{font-size:.82rem; color:var(--muted)}
+.off-stop{flex-wrap:wrap}
+.off-act{flex-basis:100%; display:flex; align-items:center; gap:6px; padding-left:40px}
+.off-loc .off-act{padding-left:0; margin-top:4px}
+.off-act button{min-height:36px; padding:0 14px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--fg); font-weight:800; font-size:.9rem}
+.off-act .ao[aria-pressed="true"]{background:#2E7D4F; border-color:#2E7D4F; color:#fff}
+.off-act .af[aria-pressed="true"]{background:#B42318; border-color:#B42318; color:#fff}
+.off-act .tbd{font-size:.82rem; color:var(--warn); font-weight:700}
+.off-stop .al{font-family:var(--f-body); font-size:.72rem; font-weight:800; border-radius:5px; padding:2px 6px; vertical-align:2px; color:#fff}
+.off-stop .al.o{background:#2E7D4F} .off-stop .al.f{background:#B42318} .off-stop .al.e{background:#F2B705; color:#17150B}
+.off-sum{margin:0; display:flex; flex-wrap:wrap; gap:6px}
+.off-sum span{font-weight:800; font-size:.85rem; border-radius:999px; padding:3px 10px; color:#fff}
+.off-sum .o{background:#2E7D4F} .off-sum .f{background:#B42318} .off-sum .u{background:var(--surface); color:var(--warn); border:1.5px solid var(--line)}
+.off-sel{font:inherit; font-weight:700; min-height:36px; padding:0 8px; border:1.5px solid var(--line); border-radius:8px; background:var(--raised); color:var(--fg); max-width:60%}
 </style>
 </head>
 <body>
@@ -427,6 +539,7 @@ select.inp{-webkit-appearance:none; appearance:none; padding-right:36px; backgro
       <button type="button" class="tab" role="tab" data-tab="vannes" aria-selected="true">Vannes <span class="n" data-tn="vannes">0</span></button>
       <button type="button" class="tab" role="tab" data-tab="echangeurs" aria-selected="false">Échangeurs <span class="n" data-tn="echangeurs">0</span></button>
       <button type="button" class="tab" role="tab" data-tab="soupapes" aria-selected="false">Soupapes <span class="n" data-tn="soupapes">0</span></button>
+      <button type="button" class="tab" role="tab" data-tab="offsite" aria-selected="false">Offsites <span class="n" data-otn>0</span></button>
       <button type="button" class="tab tab-lines" role="tab" data-tab="lignes" aria-selected="false" hidden aria-label="Fermer les lignes">Lignes <span class="x" aria-hidden="true">✕</span></button>
     </div>
     <div class="search">
@@ -443,6 +556,28 @@ select.inp{-webkit-appearance:none; appearance:none; padding-right:36px; backgro
   <p class="tip" id="tip" hidden></p>
   <p class="loading" id="loading">Chargement de la liste…</p>
   <div id="list"></div>
+  <section id="off-view" hidden aria-label="Offsites">
+    <div class="off-bar">
+      <div class="off-kinds" id="off-kinds" role="group" aria-label="Filtrer">
+        <button type="button" class="chip" data-okind="all" aria-pressed="true">Tout <span class="n" data-okn="all">0</span></button>
+        <button type="button" class="chip" data-okind="bac" aria-pressed="false">Bacs <span class="n" data-okn="bac">0</span></button>
+        <button type="button" class="chip" data-okind="vanne" aria-pressed="false">Vannes <span class="n" data-okn="vanne">0</span></button>
+        <button type="button" class="chip" data-okind="pompe" aria-pressed="false">Pompes <span class="n" data-okn="pompe">0</span></button>
+      </div>
+      <div class="off-acts">
+        <button type="button" class="btn ghost" id="off-open-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button>
+        <button type="button" class="btn ghost" id="off-new" hidden aria-label="Ajouter une vanne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Vanne</button>
+        <button type="button" class="btn ghost" id="off-open-tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>Tournée <span class="n" id="off-tour-n">0</span></button>
+      </div>
+    </div>
+    <p class="off-msg" id="off-msg"></p>
+    <div class="off-prev" id="off-prev" hidden>
+      <div class="off-prev-head"><span class="t" id="off-prev-t"></span><span class="s" id="off-prev-s"></span><button type="button" class="btn ghost" id="off-prev-open" style="min-height:38px">Fiche</button></div>
+      <div id="off-prev-map"></div>
+    </div>
+    <div class="off-list" id="off-list"></div>
+  </section>
+
 
   <div class="empty-state" id="empty" hidden>
     <div class="nameplate" aria-hidden="true"><span class="rivet"></span><div class="np-tag" id="empty-plate">FV-·····</div><span class="rivet"></span></div>
@@ -568,6 +703,44 @@ select.inp{-webkit-appearance:none; appearance:none; padding-right:36px; backgro
       <div id="bk-wipe-confirm" hidden><p>Tout effacer ? Cette action est définitive.</p><div class="row"><button type="button" class="btn danger" data-act="wipe-yes">Tout effacer</button><button type="button" class="btn ghost" data-act="wipe-no">Annuler</button></div></div>
     </div>
   </div></div>
+</section>
+
+<section class="sheet" id="off-detail" hidden aria-labelledby="off-d-title">
+  <div class="bar">
+    <button type="button" class="barbtn" id="off-d-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="off-d-back-label">Liste</span></button>
+    <h2 id="off-d-title"></h2>
+    <button type="button" class="barbtn primary" id="off-d-edit">Modifier</button>
+  </div>
+  <div class="scroll"><div class="inner" id="off-dbody"></div></div>
+  <input type="file" accept="image/*" id="off-photo-in" hidden>
+</section>
+
+<section class="sheet" id="off-map" hidden aria-labelledby="off-m-title">
+  <div class="bar">
+    <button type="button" class="barbtn" id="off-m-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Liste</span></button>
+    <h2 id="off-m-title">Carte des offsites</h2>
+    <button type="button" class="barbtn primary" id="off-m-switch">Autre plan</button>
+  </div>
+  <div id="off-m-box" style="flex:1; display:flex; flex-direction:column; min-height:0"></div>
+</section>
+
+<section class="sheet" id="off-tour" hidden aria-labelledby="off-t-title">
+  <div class="bar">
+    <button type="button" class="barbtn" id="off-t-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Liste</span></button>
+    <h2 id="off-t-title">Tournée</h2>
+    <span style="min-width:44px"></span>
+  </div>
+  <div class="scroll"><div class="inner" id="off-tbody"></div></div>
+</section>
+
+<section class="sheet" id="off-srcv" hidden aria-labelledby="off-s-title">
+  <div class="bar">
+    <button type="button" class="barbtn" id="off-s-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Fiche</span></button>
+    <h2 id="off-s-title">Source</h2>
+    <span style="min-width:44px"></span>
+  </div>
+  <div id="off-s-box" style="flex:1; display:flex; flex-direction:column; min-height:0"></div>
+  <div class="off-s-cap" id="off-s-cap"></div>
 </section>
 
 <section class="sheet" id="detail" hidden aria-labelledby="d-title">
@@ -881,7 +1054,7 @@ var S = {data:{vannes:[], lignes:[], echangeurs:[], soupapes:[], plans:[]}, tab:
 
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-(function(){ S.todo = lsGet(TODO_KEY) === '1'; var t = lsGet(TAB_KEY); if (TABS[t]) S.tab = t; })();
+(function(){ S.todo = lsGet(TODO_KEY) === '1'; var t = lsGet(TAB_KEY); if (TABS[t] || t === 'offsite') S.tab = t; })();
 
 var el = {
   q:$('#q'), qClear:$('#q-clear'), chips:$('#chips'), status:$('#status'), tip:$('#tip'), loading:$('#loading'), list:$('#list'), empty:$('#empty'),
@@ -1155,7 +1328,7 @@ function render(){
   document.querySelectorAll('[data-tn]').forEach(function(n){ n.textContent = S.data[n.getAttribute('data-tn')].length; });
   el.plansN.textContent = S.data.plans.length;
   document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === tab)); });
-  $('.tab-lines').hidden = tab !== 'lignes'; el.tabs.style.setProperty('--ntabs', tab === 'lignes' ? 4 : 3);
+  $('.tab-lines').hidden = tab !== 'lignes'; el.tabs.style.setProperty('--ntabs', tab === 'lignes' ? 5 : 4);
   $('#open-lines').hidden = tab === 'lignes';
   var todoLab = tab === 'vannes' ? 'Sans emplacement' : 'À compléter';
   $('#chip-todo .lab').textContent = todoLab;
@@ -1728,7 +1901,7 @@ function doDelete(){
 }
 
 /* ---------- Plein écran, toast ---------- */
-function anyOpen(){ return !el.detail.hidden || !el.plans.hidden || !el.pform.hidden || !el.backup.hidden || !el.form.hidden || !el.lform.hidden || !el.xform.hidden || !el.sform.hidden || !el.zoom.hidden; }
+function anyOpen(){ return (typeof OFF !== 'undefined' && OFF.anyOpen()) || !el.detail.hidden || !el.plans.hidden || !el.pform.hidden || !el.backup.hidden || !el.form.hidden || !el.lform.hidden || !el.xform.hidden || !el.sform.hidden || !el.zoom.hidden; }
 function openSheet(s){ s.hidden = false; document.documentElement.classList.add('locked'); }
 function closeSheet(s){ s.hidden = true; if (!anyOpen()) document.documentElement.classList.remove('locked'); }
 var toastTimer;
@@ -1929,6 +2102,7 @@ function refAssets(d){
   var out = [];
   if (d.photo) out.push(String(d.photo));
   (Array.isArray(d.plans) ? d.plans : []).concat(Array.isArray(d.implant) ? d.implant : []).forEach(function(p){ if (p && p.asset) out.push(String(p.asset)); });
+  if (d.kind === 'config') { if (d.data) out.push(String(d.data)); if (d.maps && typeof d.maps === 'object') Object.keys(d.maps).forEach(function(k){ if (d.maps[k]) out.push(String(d.maps[k])); }); if (d.srcs && typeof d.srcs === 'object') Object.keys(d.srcs).forEach(function(k){ if (d.srcs[k]) out.push(String(d.srcs[k])); }); }
   return out;
 }
 function cleanupFiles(){
@@ -1944,8 +2118,8 @@ function loadScript(src){
   return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej({code:'script'}); }; document.head.appendChild(s); });
 }
 function getZip(){ return window.JSZip ? Promise.resolve(window.JSZip) : loadScript('jszip.min.js').then(function(){ return window.JSZip; }); }
-function extOf(type){ type = String(type || ''); return /png/.test(type) ? 'png' : /webp/.test(type) ? 'webp' : /gif/.test(type) ? 'gif' : /pdf/.test(type) ? 'pdf' : 'jpg'; }
-function mimeOf(path){ var e = String(path).split('.').pop().toLowerCase(); return e === 'png' ? 'image/png' : e === 'webp' ? 'image/webp' : e === 'gif' ? 'image/gif' : e === 'pdf' ? 'application/pdf' : 'image/jpeg'; }
+function extOf(type){ type = String(type || ''); return /json/.test(type) ? 'json' : /png/.test(type) ? 'png' : /webp/.test(type) ? 'webp' : /gif/.test(type) ? 'gif' : /pdf/.test(type) ? 'pdf' : 'jpg'; }
+function mimeOf(path){ var e = String(path).split('.').pop().toLowerCase(); return e === 'json' ? 'application/json' : e === 'png' ? 'image/png' : e === 'webp' ? 'image/webp' : e === 'gif' ? 'image/gif' : e === 'pdf' ? 'application/pdf' : 'image/jpeg'; }
 
 /* ---------- Sauvegarde : import et export (.zip) ---------- */
 var SAFE_ID = /^[A-Za-z0-9_.-]{1,80}$/;
@@ -1977,6 +2151,7 @@ function mergeConfig(old, inc){
 function importBackup(pack, mode, progress){
   var zip = pack.zip, d = pack.d, cols = d.collections && typeof d.collections === 'object' ? d.collections : {}, incoming = {}, count = 0;
   FICHE_COLS.forEach(function(c){ (Array.isArray(cols[c]) ? cols[c] : []).forEach(function(o){ var x = cleanDoc(o); if (x) { incoming[c + '/' + x.id] = x.d; count++; } }); });
+  ['offsite', 'tournees'].forEach(function(c){ (Array.isArray(cols[c]) ? cols[c] : []).forEach(function(o){ var x = cleanDoc(o); if (x) incoming[c + '/' + x.id] = x.d; }); });
   var imgs = d.images && typeof d.images === 'object' ? d.images : {};
   var imgIds = Object.keys(imgs).filter(function(id){ return SAFE_ID.test(id) && zip.file(String(imgs[id])); });
   var pls = (Array.isArray(d.plans) ? d.plans : []).filter(function(p){ return p && SAFE_ID.test(String(p.id == null ? '' : p.id)) && zip.file(String(p.file || '')); });
@@ -2026,7 +2201,7 @@ function importBackup(pack, mode, progress){
 }
 function buildBackup(withPdf, progress){
   return Promise.all([getZip(), idbAll('docs'), idbGet('meta', 'config')]).then(function(r){
-    var JSZip = r[0], zip = new JSZip(), cols = {vannes:[], lignes:[], echangeurs:[], soupapes:[]}, plans = [], seen = {}, order = [];
+    var JSZip = r[0], zip = new JSZip(), cols = {vannes:[], lignes:[], echangeurs:[], soupapes:[], offsite:[], tournees:[]}, plans = [], seen = {}, order = [];
     r[1].forEach(function(e){
       var k = String(e.key), i = k.indexOf('/'); if (i < 0 || !e.value) return;
       var col = k.slice(0, i), d = Object.assign({}, e.value, {id:k.slice(i + 1)});
@@ -2067,7 +2242,7 @@ function runImport(mode){
   show('Import en cours…');
   importBackup(pack, mode, show).then(function(res){
     return loadAll().then(function(){
-      askPersist(); render(); renderBackupInfo();
+      askPersist(); OFF.start(); OFF.reload(); render(); renderBackupInfo();
       show('Import terminé : ' + res.total + ' fiches dans la sauvegarde' + (mode === 'merge' ? ', ' + res.fiches + ' ajoutées ou mises à jour.' : '.'));
       toast('Sauvegarde importée');
     });
@@ -2112,8 +2287,8 @@ el.bkDl.addEventListener('click', function(){
 });
 function wipeAll(){
   Promise.all(['docs', 'files', 'pdfs', 'meta'].map(idbClear)).then(function(){
-    [UNIT_KEY, TODO_KEY, LAST_UNIT_KEY, TAB_KEY].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
-    return loadAll();
+    [UNIT_KEY, TODO_KEY, LAST_UNIT_KEY, TAB_KEY, 'off_base_v1', 'off_cfg_v1', 'off_tour_v1'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    return loadAll().then(function(){ return OFF.reload(); });
   }).then(function(){ closeSheet(el.backup); S.tab = 'vannes'; render(); toast('Données effacées de ce téléphone'); })
     .catch(function(e){ toast(errText(e)); });
 }
@@ -2296,13 +2471,945 @@ $('#open-lines').addEventListener('click', function(){
 $('#open-backup').addEventListener('click', openBackup);
 $('#bk-close').addEventListener('click', function(){ closeSheet(el.backup); });
 
+var OFF_LS = {};
+function offLoad(col){
+  if (!IDB) return Promise.resolve();
+  return idbAll('docs').then(function(all){
+    var m = {}, pre = col + '/';
+    all.forEach(function(e){ var k = String(e.key); if (k.indexOf(pre) === 0 && e.value && typeof e.value === 'object') m[k.slice(pre.length)] = e.value; });
+    if (OFF_LS[col]) OFF_LS[col](m);
+  });
+}
+var OFFHOST = {
+  esc: esc, db: function(){ return S.db; }, canWrite: function(){ return !!(S.canWrite && S.db); },
+  url: function(id){ return photoUrl(id); }, upload: function(b){ return upload(b); }, compress: function(f){ return compress(f); },
+  toast: function(m){ toast(m); }, errText: function(e){ return errText(e); },
+  openSheet: function(s){ openSheet(s); }, closeSheet: function(s){ closeSheet(s); },
+  zoomPhoto: function(id){ openZoom(id, 1, 4); }, setQuery: function(q){ setQuery(q); },
+  query: function(){ return S.q || ''; }, isActive: function(){ return S.tab === 'offsite'; },
+  listen: function(col, cb){ OFF_LS[col] = cb; offLoad(col); },
+  write: function(col, id, data){ return LOCAL_DB.collection(col).doc(id).set(data).then(function(){ return offLoad(col); }); },
+  remove: function(col, id){ return LOCAL_DB.collection(col).doc(id).delete().then(function(){ return cleanupFiles(); }).then(function(){ return offLoad(col); }); },
+  newId: function(){ return newId(10); },
+  reload: function(){ return Promise.all([offLoad('offsite'), offLoad('tournees')]); },
+  hostEls: function(){ return [el.list, el.empty, el.noresult, el.loading, el.tip, el.chips, el.fab, el.status, el.welcome]; }
+};
+/* ---------- Offsites : bacs, pompes, vannes du circuit paraffine, tournée ---------- */
+var OFF = (function(){
+  var H = OFFHOST, esc = H.esc;
+  var KIND = {bac:'Bac', vanne:'Vanne', pompe:'Pompe'};
+  var KORD = {bac:0, vanne:1, pompe:2};
+  var st = {docs:{}, tours:{}, cfg:null, base:null, baseId:'', loading:false, err:'', kind:'all', items:[], byId:{}, byNorm:{},
+            open:null, stack:[], fix:null, edit:false, draft:null, editErr:null, started:false, limit:60, adding:false, byOrig:{},
+            tour:{items:[], keepOrder:false, back:false, start:null, end:null, act:{}, done:{}}, calc:null, tourTimer:null, pick:null, saveName:false};
+  var $o = function(s){ return document.getElementById(s); };
+  var ui = {};
+
+  function norm(s){ return String(s == null ? '' : s).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s\-_.\/]/g, ''); }
+  function low(s){ return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function txt(s){ return String(s == null ? '' : s).trim(); }
+  function now(){ return new Date().toISOString(); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  /* ---------- Données ---------- */
+  function strip(o){ var r = {}; Object.keys(o).forEach(function(k){ if (k !== 'id' && k !== 'createdAt' && k !== 'updatedAt') r[k] = o[k]; }); return r; }
+  function rebuild(){
+    var base = st.base && Array.isArray(st.base.items) ? st.base.items : [], out = [], seen = {};
+    base.forEach(function(b){
+      seen[b.id] = 1; var o = st.docs[b.id];
+      if (o && o.deleted) return;
+      var it = o ? Object.assign({}, b, strip(o), {edited: true}) : Object.assign({}, b);
+      if (norm(it.tag) !== norm(b.tag)) it.origTag = b.tag;
+      it._base = norm(b.tag);
+      out.push(it);
+    });
+    Object.keys(st.docs).forEach(function(id){
+      var d = st.docs[id];
+      if (seen[id] || id.charAt(0) === '_' || !d || d.deleted || !KIND[d.kind]) return;
+      out.push(Object.assign({}, d, {id: id, custom: true}));
+    });
+    st.byId = {}; st.byNorm = {}; st.byOrig = {};
+    out.forEach(function(it){ if (it._base) st.byOrig[it._base] = it; });
+    out.forEach(function(it){
+      it._n = norm(it.tag); it._num = it._n.replace(/^(TK|P)/, '');
+      it._t = low([it.emplacement, it.produit, it.ref, it.circuit, it.notes, it.service].join(' '));
+      st.byId[it.id] = it; st.byNorm[it._n] = it;
+    });
+    st.items = out; st.blocs = [];
+    out.forEach(function(it){ if (st.blocs.indexOf(it.bloc) < 0) st.blocs.push(it.bloc); });
+    st.blocs.sort(function(a, b){ return blocRank(a) - blocRank(b); });
+  }
+  function blocRank(b){ var n = parseInt(b, 10); return isNaN(n) ? 9999 : n; }
+  function mapMeta(key){ return st.base && st.base.maps ? st.base.maps[key] : null; }
+  function mapUrl(key){ var c = st.cfg && st.cfg.maps; return c && c[key] ? H.url(c[key]) : ''; }
+  function srcKey(d){ return String(d || ''); }
+  function docMeta(d){ d = srcKey(d); if (d.indexOf('map:') === 0) return mapMeta(d.slice(4)); return st.base && st.base.sources ? st.base.sources[d] : null; }
+  function docUrl(d){ d = srcKey(d); if (d.indexOf('map:') === 0) return mapUrl(d.slice(4)); var c = st.cfg && st.cfg.srcs; return c && c[d] ? H.url(c[d]) : ''; }
+  function srcHtml(it){
+    var L = Array.isArray(it.src) ? it.src : [], h = '<div class="off-src"><h3 class="off-sec-h">Source du numéro</h3>';
+    if (!L.length) h += '<p class="off-msg" style="font-size:.9rem">' + (it.custom ? 'Fiche ajoutée par toi : pas de document source.' : 'Pas de document source enregistré.') + '</p>';
+    L.forEach(function(e, i){
+      if (!e.d) { h += '<p class="off-src-n">' + esc(e.n || '') + '</p>'; return; }
+      var m = docMeta(e.d), ok = !!(m && docUrl(e.d));
+      h += '<div class="off-src-it"><span class="k">' + esc(m && m.label || 'Document') + '</span><span class="q">« ' + esc(e.q || '') + ' »</span>' +
+        (ok ? '<button type="button" class="btn ghost" data-osrc="' + i + '">Voir sur le document</button>' : '<span class="off-msg" style="font-size:.82rem">Document pas encore dans ta sauvegarde.</span>') + '</div>';
+    });
+    if (it.origTag) h += '<p class="off-src-n">Tu as corrigé le numéro : la source montre ce qui avait été lu au départ (' + esc(it.origTag) + ').</p>';
+    if (it.posSrc) h += '<p class="off-src-n">' + esc(it.posSrc) + '</p>';
+    return h + '</div>';
+  }
+  /* ---------- Visionneuse de document source ---------- */
+  var sMV = null, sCur = null;
+  function openSrc(it, i){
+    var e = it && it.src && it.src[i]; if (!e || !e.d) return;
+    sCur = {id: it.id, i: i}; H.openSheet(ui.srcv);
+    var m = docMeta(e.d); ui.sTitle.textContent = it.tag;
+    ui.sCap.innerHTML = '<span class="k">' + esc(m && m.label || '') + '</span><span class="q">« ' + esc(e.q || '') + ' »</span><span class="h">Le cadre jaune entoure ce qui a été lu' + (e.g ? ' ; les pointillés, le groupe auquel il appartient.' : '.') + ' Pince pour zoomer.</span>';
+    if (!sMV) { var box = document.createElement('div'); box.style.flex = '1'; box.style.border = '0'; ui.sBox.appendChild(box); sMV = new MV(box, {onRecenter: centerSrc}); }
+    var d = srcKey(e.d);
+    if (sMV.setImg('src|' + d, m, docUrl(d), d.indexOf('map:') === 0)) { sMV.set([{t: 'box', b: e.b, g: e.g}]); requestAnimationFrame(centerSrc); }
+  }
+  function centerSrc(){
+    var it = sCur && st.byId[sCur.id], e = it && it.src && it.src[sCur.i]; if (!e || !sMV) return;
+    var r = e.g || e.b, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2, span = Math.max(360, Math.min(1500, Math.max(r[2] - r[0], r[3] - r[1]) * 1.5));
+    sMV.show(cx, cy, span);
+  }
+  function refItem(it){ if (!it || !txt(it.ref)) return null; var k = norm(it.ref); return st.byNorm[k] || st.byOrig[k] || null; }
+  function sub(it){
+    if (it.kind === 'vanne') return txt(it.emplacement) || 'Emplacement à compléter';
+    if (it.kind === 'pompe') return [it.service, it.debit].filter(txt).join(' · ') || 'Pompe';
+    return txt(it.produit) || 'Produit non renseigné';
+  }
+  function blocLabel(b){ return 'Bloc ' + b; }
+
+  function errInfo(e){ return e ? String(e.code || e.message || e).slice(0, 120) : ''; }
+  /* Les fiches reçues de la base sont figées : on travaille toujours sur une copie */
+  function clone(o){ try { return JSON.parse(JSON.stringify(o)); } catch(e){ return {}; } }
+  function onOffsite(m){
+    m = clone(m || {});
+    st.docs = m; st.err = ''; st.errMsg = '';
+    st.cfg = m._config || m.config || null; st.gotDocs = true; lsSet('off_cfg_v1', JSON.stringify(st.cfg));
+    if (st.cfg && st.cfg.data && st.cfg.data !== st.baseId) loadBase(st.cfg.data);
+    else { if (!st.cfg && st.base) { st.base = null; st.baseId = ''; } rebuild(); refresh(); }
+  }
+  function onTours(m){
+    var t = {}; Object.keys(m).forEach(function(k){ t[k] = Object.assign({id: k}, clone(m[k])); }); st.tours = t;
+    var cur = t._courante;
+    if (cur && !st.tourTimer) { st.tour = {items: (cur.items || []).slice(), keepOrder: !!cur.keepOrder, back: !!cur.back, start: cur.start || null, end: cur.end || null, act: cur.act || {}, done: cur.done || {}}; if (st.calc && st.calc.sig !== sig()) st.calc = null; }
+    refresh(true);
+  }
+  function retry(){ st.err = ''; st.errMsg = ''; st.baseId = ''; st.loading = false; G = null; if (!st.gotDocs) { st.started = false; start(); } if (st.cfg && st.cfg.data) loadBase(st.cfg.data); refresh(); }
+  function start(){
+    if (st.started || !H.db()) return; st.started = true;
+    try {
+      H.listen('offsite', onOffsite, function(e){ st.err = 'db'; st.errMsg = errInfo(e); refresh(); });
+      H.listen('tournees', onTours, function(){});
+    } catch(e){ st.err = 'db'; }
+  }
+  function loadBase(id){
+    st.baseId = id; st.loading = !st.base; refresh();
+    fetch(H.url(id)).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(j){
+      st.base = j; st.loading = false; G = null;
+      lsSet('off_base_v1', JSON.stringify({id: id, data: j}));
+      rebuild(); refresh();
+    }).catch(function(e){ st.loading = false; if (!st.base) { st.err = 'base'; st.errMsg = errInfo(e); } refresh(); });
+  }
+  (function(){
+    try { var c = JSON.parse(lsGet('off_cfg_v1') || 'null'); if (c) st.cfg = c; } catch(e){}
+    try { var b = JSON.parse(lsGet('off_base_v1') || 'null'); if (b && b.data) { st.base = b.data; st.baseId = b.id; rebuild(); } } catch(e){}
+    try { var t = JSON.parse(lsGet('off_tour_v1') || 'null'); if (t && Array.isArray(t.items)) { st.tour = t; if (!t.act) t.act = {}; if (!t.done) t.done = {}; } } catch(e){}
+  })();
+
+  function saveDoc(id, fields, msg){
+    var db = H.db();
+    if (!db || !H.canWrite()) { H.toast("Enregistrement impossible sur cet affichage."); return Promise.reject(new Error('ro')); }
+    var prev = st.docs[id] || {}, t = now();
+    var data = Object.assign({}, prev, fields, {updatedAt: t}); if (!data.createdAt) data.createdAt = t;
+    return H.write('offsite', id, data).then(function(){ if (msg) H.toast(msg); }).catch(function(e){ H.toast(H.errText(e)); throw e; });
+  }
+
+  /* ---------- Recherche ---------- */
+  function search(q){
+    var nq = norm(q), lq = low(q).trim(), res = [];
+    if (!nq) return null;
+    st.items.forEach(function(it){
+      var s = 99;
+      if (it._n === nq || it._n === 'TK' + nq || it._n === 'P' + nq) s = 0;
+      else if (it._num === nq) s = 1;
+      else if (it._n.indexOf(nq) === 0 || it._num.indexOf(nq) === 0) s = 2;
+      else if (it._n.indexOf(nq) >= 0) s = 3;
+      else if (lq.length >= 3 && it._t.indexOf(lq) >= 0) s = 4;
+      else if (it.origTag) { var on = norm(it.origTag); if (on === nq || on.replace(/^(TK|P)/, '') === nq || on.indexOf(nq) >= 0) s = 5; }
+      if (s < 99) res.push({it: it, s: s});
+    });
+    res.sort(function(a, b){ return a.s - b.s || KORD[a.it.kind] - KORD[b.it.kind] || a.it._n.localeCompare(b.it._n, 'fr', {numeric: true}); });
+    return res.map(function(r){ return r.it; });
+  }
+
+  /* ---------- Carte (zoom, déplacement, repères) ---------- */
+  function MV(box, opts){
+    var self = this; this.box = box; this.o = opts || {}; this.s = 1; this.tx = 0; this.ty = 0; this.key = ''; this.w = 1; this.h = 1; this.marks = []; this.route = null;
+    box.classList.add('mv');
+    box.innerHTML = '<div class="mv-layer"><img class="mv-img" alt="" draggable="false"></div><svg class="mv-ov" aria-hidden="true"></svg>' +
+      '<span class="mv-dir mv-e">EST</span><span class="mv-dir mv-w">OUEST</span><span class="mv-dir mv-n">NORD</span><span class="mv-dir mv-s">SUD</span>' +
+      '<span class="mv-note" hidden></span>' +
+      '<div class="mv-ctl"><button type="button" data-z="1" aria-label="Zoomer">+</button><button type="button" data-z="-1" aria-label="Dézoomer">−</button><button type="button" data-z="0" aria-label="Recentrer">◎</button></div>' +
+      '<p class="mv-msg" hidden></p>';
+    this.layer = box.querySelector('.mv-layer'); this.img = box.querySelector('.mv-img'); this.svg = box.querySelector('.mv-ov');
+    this.msg = box.querySelector('.mv-msg'); this.note = box.querySelector('.mv-note');
+    box.querySelector('.mv-ctl').addEventListener('click', function(e){
+      var b = e.target.closest('[data-z]'); if (!b) return; e.stopPropagation();
+      var z = +b.getAttribute('data-z'), r = self.size();
+      if (z === 0) { if (self.o.onRecenter) self.o.onRecenter(); else self.fit(); }
+      else self.zoomAt(r.w / 2, r.h / 2, z > 0 ? 1.6 : 1 / 1.6);
+    });
+    var pts = {}, moved = 0, downT = 0, raf = 0;
+    function loc(e){ var r = box.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+    box.addEventListener('pointerdown', function(e){
+      if (e.target.closest('.mv-ctl')) return;
+      try { box.setPointerCapture(e.pointerId); } catch(_){}
+      pts[e.pointerId] = loc(e); moved = Object.keys(pts).length > 1 ? 99 : 0; downT = Date.now();
+    });
+    box.addEventListener('pointermove', function(e){
+      var p = pts[e.pointerId]; if (!p) return;
+      var q = loc(e), ids = Object.keys(pts);
+      if (ids.length === 1) { moved += Math.abs(q.x - p.x) + Math.abs(q.y - p.y); self.tx += q.x - p.x; self.ty += q.y - p.y; pts[e.pointerId] = q; self.apply(); }
+      else {
+        var oid = ids[0] == e.pointerId ? ids[1] : ids[0], o = pts[oid];
+        var d0 = Math.hypot(p.x - o.x, p.y - o.y) || 1, d1 = Math.hypot(q.x - o.x, q.y - o.y) || 1;
+        var c0 = {x: (p.x + o.x) / 2, y: (p.y + o.y) / 2}, c1 = {x: (q.x + o.x) / 2, y: (q.y + o.y) / 2};
+        pts[e.pointerId] = q; moved = 99;
+        self.tx += c1.x - c0.x; self.ty += c1.y - c0.y; self.zoomAt(c1.x, c1.y, d1 / d0, true);
+      }
+    });
+    function up(e){
+      var p = pts[e.pointerId]; if (!p) return; delete pts[e.pointerId];
+      if (!Object.keys(pts).length && moved < 10 && Date.now() - downT < 500 && self.o.onTap) {
+        self.o.onTap((p.x - self.tx) / self.s, (p.y - self.ty) / self.s, p.x, p.y);
+      }
+    }
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', function(e){ delete pts[e.pointerId]; });
+    box.addEventListener('wheel', function(e){ e.preventDefault(); var q = loc(e); self.zoomAt(q.x, q.y, Math.exp(-e.deltaY * 0.0016)); }, {passive: false});
+    this.redraw = function(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; self.draw(); }); };
+    window.addEventListener('resize', function(){ if (self.box.offsetParent) { self.clamp(); self.apply(); } });
+  }
+  MV.prototype.size = function(){ var r = this.box.getBoundingClientRect(); return {w: r.width || 320, h: r.height || 240}; };
+  MV.prototype.setMap = function(key){ return this.setImg(key, mapMeta(key), mapUrl(key), true); };
+  MV.prototype.setImg = function(key, meta, url, isMap){
+    this.box.querySelectorAll('.mv-dir').forEach(function(d){ d.hidden = !meta || !isMap; });
+    if (!meta || !url) { this.msg.hidden = false; this.msg.textContent = isMap ? 'Carte pas encore disponible dans ta sauvegarde.' : 'Document pas encore disponible dans ta sauvegarde.'; this.key = ''; return false; }
+    this.msg.hidden = true;
+    if (this.key !== key) {
+      this.key = key; this.w = meta.w; this.h = meta.h;
+      this.img.width = meta.w; this.img.height = meta.h; this.img.src = url;
+      var self = this; this.img.onerror = function(){ self.msg.hidden = false; self.msg.textContent = isMap ? "La carte n'a pas pu être chargée." : "Le document n'a pas pu être chargé."; };
+    }
+    this.note.hidden = !isMap || !meta.northNote; this.note.textContent = isMap ? (meta.northNote || '') : '';
+    return true;
+  };
+  MV.prototype.minS = function(){ var r = this.size(); return Math.min(r.w / this.w, r.h / this.h) * 0.9; };
+  MV.prototype.clamp = function(){
+    var r = this.size(), mw = this.w * this.s, mh = this.h * this.s, pad = 40;
+    this.tx = mw < r.w ? (r.w - mw) / 2 : Math.min(pad, Math.max(r.w - mw - pad, this.tx));
+    this.ty = mh < r.h ? (r.h - mh) / 2 : Math.min(pad, Math.max(r.h - mh - pad, this.ty));
+  };
+  MV.prototype.zoomAt = function(cx, cy, k, noClampScale){
+    var ns = Math.max(this.minS(), Math.min(2.2, this.s * k)); k = ns / this.s;
+    this.tx = cx - (cx - this.tx) * k; this.ty = cy - (cy - this.ty) * k; this.s = ns; this.apply();
+  };
+  MV.prototype.apply = function(){ this.clamp(); this.layer.style.transform = 'translate(' + this.tx + 'px,' + this.ty + 'px) scale(' + this.s + ')'; this.redraw(); };
+  MV.prototype.fit = function(){ var r = this.size(); this.s = Math.min(r.w / this.w, r.h / this.h); this.tx = (r.w - this.w * this.s) / 2; this.ty = (r.h - this.h * this.s) / 2; this.apply(); };
+  MV.prototype.show = function(x, y, span){
+    var r = this.size(); this.s = Math.max(this.minS(), Math.min(2.2, Math.min(r.w, r.h) / (span || 520)));
+    this.tx = r.w / 2 - x * this.s; this.ty = r.h / 2 - y * this.s; this.apply();
+  };
+  MV.prototype.showAll = function(pts, pad){
+    if (!pts.length) return this.fit();
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pts.forEach(function(p){ x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    pad = pad || 140; var r = this.size();
+    this.s = Math.max(this.minS(), Math.min(1.4, Math.min(r.w / (x1 - x0 + 2 * pad), r.h / (y1 - y0 + 2 * pad))));
+    this.tx = r.w / 2 - (x0 + x1) / 2 * this.s; this.ty = r.h / 2 - (y0 + y1) / 2 * this.s; this.apply();
+  };
+  MV.prototype.set = function(marks, route){ this.marks = marks || []; this.route = route || null; this.redraw(); };
+  MV.prototype.draw = function(){
+    var s = this.s, tx = this.tx, ty = this.ty, out = [];
+    function X(x){ return (x * s + tx).toFixed(1); } function Y(y){ return (y * s + ty).toFixed(1); }
+    function label(x, y, t, big){
+      var fs = big ? 14 : 12, w = t.length * fs * 0.64 + 12, h = fs + 9;
+      return '<g><rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h + '" rx="5" fill="#121B22" opacity=".92"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - h / 2 + fs * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" font-family="ui-monospace,Menlo,monospace" fill="#F2B705">' + esc(t) + '</text></g>';
+    }
+    var r = this.route;
+    if (r && r.lines) r.lines.forEach(function(l){
+      var p = l.map(function(q){ return X(q[0]) + ',' + Y(q[1]); }).join(' ');
+      out.push('<polyline points="' + p + '" fill="none" stroke="#121B22" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>' +
+        '<polyline points="' + p + '" fill="none" stroke="#F2B705" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>');
+    });
+    this.marks.forEach(function(m){
+      var x = +X(m.x), y = +Y(m.y);
+      if (m.t === 'ring') {
+        var rr = Math.max(9, (m.r || 10) * s + 6);
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="' + rr.toFixed(1) + '" fill="none" stroke="#121B22" stroke-width="9"/><circle cx="' + x + '" cy="' + y + '" r="' + rr.toFixed(1) + '" fill="none" stroke="#F2B705" stroke-width="5"/>');
+        if (m.label) out.push(label(x, y - rr - 4, m.label, true));
+      } else if (m.t === 'pin') {
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="12" fill="#F2B705" stroke="#121B22" stroke-width="4"/><circle cx="' + x + '" cy="' + y + '" r="3.5" fill="#121B22"/>');
+        if (m.label) out.push(label(x, y - 16, m.label, true));
+      } else if (m.t === 'dot') {
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="' + (m.r || 6) + '" fill="' + (m.c || '#B4490F') + '" stroke="#fff" stroke-width="2"/>');
+        if (m.label && s > (m.ls || 0.55)) out.push(label(x, y - 9, m.label, false));
+      } else if (m.t === 'num') {
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + (m.done ? '#7C8790' : '#121B22') + '" stroke="#F2B705" stroke-width="3"/>' +
+          '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" font-family="ui-monospace,Menlo,monospace" fill="#fff">' + esc(m.n) + '</text>');
+        if (m.act) { var aw = m.act.length * 10 + 8, ac = m.act === 'O' ? '#2E7D4F' : m.act === 'F' ? '#B42318' : '#7A5600';
+          out.push('<rect x="' + (x + 9) + '" y="' + (y - 22) + '" width="' + aw + '" height="16" rx="4" fill="' + ac + '" stroke="#fff" stroke-width="1.5"/><text x="' + (x + 9 + aw / 2) + '" y="' + (y - 10) + '" text-anchor="middle" font-size="11" font-weight="800" font-family="ui-monospace,Menlo,monospace" fill="#fff">' + esc(m.act) + '</text>'); }
+      } else if (m.t === 'end') {
+        out.push('<g><path d="M' + (x - 2) + ' ' + (y + 14) + 'V' + (y - 22) + '" stroke="#121B22" stroke-width="3"/><path d="M' + (x - 1) + ' ' + (y - 22) + 'h20l-5 7 5 7h-20z" fill="#F2B705" stroke="#121B22" stroke-width="2.5"/></g>');
+      } else if (m.t === 'start') {
+        out.push('<rect x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="4" fill="#2E7D4F" stroke="#fff" stroke-width="3"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">D</text>');
+      } else if (m.t === 'box') {
+        if (m.g) { var gx = +X(m.g[0]), gy = +Y(m.g[1]), gw = (m.g[2] - m.g[0]) * s, gh = (m.g[3] - m.g[1]) * s;
+          out.push('<rect x="' + (gx - 4) + '" y="' + (gy - 4) + '" width="' + (gw + 8).toFixed(1) + '" height="' + (gh + 8).toFixed(1) + '" rx="6" fill="none" stroke="#121B22" stroke-width="5" opacity=".55"/><rect x="' + (gx - 4) + '" y="' + (gy - 4) + '" width="' + (gw + 8).toFixed(1) + '" height="' + (gh + 8).toFixed(1) + '" rx="6" fill="none" stroke="#F2B705" stroke-width="2.5" stroke-dasharray="8 6"/>'); }
+        var bx = +X(m.b[0]), by = +Y(m.b[1]), bw = (m.b[2] - m.b[0]) * s, bh = (m.b[3] - m.b[1]) * s;
+        out.push('<rect x="' + (bx - 5) + '" y="' + (by - 5) + '" width="' + (bw + 10).toFixed(1) + '" height="' + (bh + 10).toFixed(1) + '" rx="6" fill="none" stroke="#121B22" stroke-width="9"/><rect x="' + (bx - 5) + '" y="' + (by - 5) + '" width="' + (bw + 10).toFixed(1) + '" height="' + (bh + 10).toFixed(1) + '" rx="6" fill="none" stroke="#F2B705" stroke-width="5"/>');
+      } else if (m.t === 'cross') {
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="#B42318" stroke-width="3"/><path d="M' + (x - 22) + ' ' + y + 'h44M' + x + ' ' + (y - 22) + 'v44" stroke="#B42318" stroke-width="2.5"/>');
+      }
+    });
+    this.svg.innerHTML = out.join('');
+  };
+
+  function itemMarks(it, opts){
+    opts = opts || {};
+    var m = [];
+    if (opts.near) st.items.forEach(function(o){
+      if (o === it || o.map !== it.map || o.kind === 'bac') return;
+      if (Math.abs(o.x - it.x) > 420 || Math.abs(o.y - it.y) > 420) return;
+      m.push({t: 'dot', x: o.x, y: o.y, r: 5, c: o.kind === 'pompe' ? '#55626C' : '#B4490F', label: o.kind === 'vanne' ? o.tag : '', ls: 1.1});
+    });
+    if (it.kind === 'bac') m.push({t: 'ring', x: it.x, y: it.y, r: it.r || 12, label: it.tag});
+    else m.push({t: 'pin', x: it.x, y: it.y, label: it.tag});
+    return m;
+  }
+
+  /* ---------- Vue liste ---------- */
+  function counts(){
+    var c = {all: 0, bac: 0, vanne: 0, pompe: 0};
+    st.items.forEach(function(it){ c.all++; c[it.kind]++; });
+    return c;
+  }
+  var prevMV = null, prevId = '';
+  function renderView(){
+    var c = counts();
+    document.querySelectorAll('[data-okn]').forEach(function(n){ n.textContent = c[n.getAttribute('data-okn')]; });
+    document.querySelectorAll('[data-okind]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-okind') === st.kind)); });
+    ui.tourN.textContent = st.tour.items.length;
+    var nbt = $o('off-new'); if (nbt) nbt.hidden = !H.canWrite() || !st.base;
+    var q = H.query(), msg = '', html = '';
+    if (!st.base) {
+      ui.prev.hidden = true; ui.list.innerHTML = '';
+      ui.msg.innerHTML = st.loading ? 'Chargement des offsites…' : st.err === 'base' ? "Le fichier des offsites n'a pas pu être chargé. Vérifie le réseau et réessaie." + (st.errMsg ? ' <small>(' + esc(st.errMsg) + ')</small>' : '') :
+        st.err === 'db' ? "La base n'a pas pu lire les offsites." + (st.errMsg ? ' <small>(' + esc(st.errMsg) + ')</small>' : '') + ' Recharge la page ; si ça persiste, envoie ce message à Claude.' :
+        (st.gotDocs ? "Pas encore de données offsites dans cette sauvegarde. Importe la sauvegarde qui contient l'onglet Offsites." : "En attente de la base…") +
+        '<br><small>État : base ' + (H.db() ? 'connectée' : 'non connectée') + ' · réglage offsites ' + (st.cfg ? 'trouvé' : st.gotDocs ? 'absent' : 'pas encore reçu') + ' · fiches lues ' + Object.keys(st.docs).length + '</small>' +
+        '<br><button type="button" class="btn ghost" data-oretry="1" style="margin-top:8px;min-height:38px">Réessayer</button>';
+      return;
+    }
+    var list = search(q), full = !list;
+    if (full) list = st.items.slice().sort(function(a, b){ return blocRank(a.bloc) - blocRank(b.bloc) || KORD[a.kind] - KORD[b.kind] || a._n.localeCompare(b._n, 'fr', {numeric: true}); });
+    if (st.kind !== 'all') list = list.filter(function(it){ return it.kind === st.kind; });
+    if (full) msg = 'Tape un <b>numéro de bac</b>, une <b>vanne</b> ou une <b>pompe</b> (même juste la fin du repère) : la carte s\'ouvre dessus.';
+    else if (!list.length) msg = 'Rien ne correspond à « ' + esc(q.trim()) + ' ».';
+    else msg = list.length + ' résultat' + (list.length > 1 ? 's' : '');
+    ui.msg.innerHTML = msg;
+    var top = !full && list.length ? list[0] : null;
+    ui.prev.hidden = !top;
+    if (top) {
+      ui.prevT.textContent = top.tag; ui.prevS.textContent = KIND[top.kind] + ' · ' + blocLabel(top.bloc) + ' · ' + sub(top);
+      ui.prevOpen.setAttribute('data-oid', top.id);
+      if (!prevMV) prevMV = new MV(ui.prevMap, {onTap: function(){ openItem(prevId); }, onRecenter: function(){ var it = st.byId[prevId]; if (it) prevMV.show(it.x, it.y, it.map === 'main' ? 620 : 420); }});
+      if (prevMV.setMap(top.map)) {
+        prevMV.set(itemMarks(top));
+        if (prevId !== top.id || prevMV._k !== top.map + top.x + ',' + top.y) { prevId = top.id; prevMV._k = top.map + top.x + ',' + top.y; requestAnimationFrame(function(){ prevMV.show(top.x, top.y, top.map === 'main' ? 620 : 420); }); }
+      }
+    }
+    if (st.adding) html += addForm(st.adding);
+    else if (!full && !list.length && H.canWrite()) html += '<button type="button" class="btn ghost" data-oadd="' + esc(q.trim().toUpperCase()) + '">Ajouter « ' + esc(q.trim().toUpperCase()) + ' » comme vanne</button>';
+    var shown = list.slice(0, full ? st.limit * 4 : st.limit), lastBloc = null;
+    shown.forEach(function(it, i){
+      if (full && it.bloc !== lastBloc) { lastBloc = it.bloc; html += '<h3 class="off-group-h">' + esc(blocLabel(it.bloc)) + '</h3>'; }
+      var inT = st.tour.items.indexOf(it.id) >= 0;
+      html += '<div class="off-row' + (it === top ? ' hit' : '') + '" role="button" tabindex="0" data-oid="' + esc(it.id) + '">' +
+        '<span class="k ' + it.kind + '">' + KIND[it.kind] + '</span><span class="m"><span class="tg">' + esc(it.tag) + '</span><span class="sb">' + esc((it.origTag ? 'ex-' + it.origTag + ' · ' : '') + (full ? '' : blocLabel(it.bloc) + ' · ') + sub(it)) + '</span></span>' +
+        (it.map === 'main' ? '<button type="button" class="tb" data-otour="' + esc(it.id) + '" aria-pressed="' + inT + '" aria-label="' + (inT ? 'Retirer de la tournée' : 'Ajouter à la tournée') + '">' + (inT ? '✓' : '+') + '</button>' : '') + '</div>';
+    });
+    if (list.length > shown.length) html += '<button type="button" class="btn ghost off-more" data-omore="1">Afficher plus (' + (list.length - shown.length) + ')</button>';
+    ui.list.innerHTML = html;
+  }
+
+  function addForm(tag){
+    return '<form class="off-edit" id="off-aform"><h3 class="off-sec-h">Nouvelle vanne</h3><label>Repère<input name="tag" value="' + esc(tag === true ? '' : tag) + '" required autocapitalize="characters"></label>' +
+      '<label>Bloc<select name="bloc">' + (st.blocs || []).filter(function(b){ return st.items.some(function(it){ return it.bloc === b && it.map === 'main'; }); }).map(function(b){ return '<option value="' + b + '">Bloc ' + b + '</option>'; }).join('') + '</select></label>' +
+      '<label>Emplacement<textarea name="emplacement" rows="2" placeholder="Ex. : côté est du bac, sous la passerelle"></textarea></label>' +
+      '<div class="off-btns"><button type="submit" class="btn primary">Créer et placer sur la carte</button><button type="button" class="btn ghost" data-oadd-cancel="1">Annuler</button></div></form>';
+  }
+  function createValve(f){
+    var fd = new FormData(f), tag = txt(fd.get('tag')).toUpperCase(), bloc = String(fd.get('bloc') || '8');
+    if (!tag) return;
+    var ex = st.byNorm[norm(tag)]; if (ex) { H.toast(tag + ' existe déjà'); st.adding = false; openItem(ex.id, false); return; }
+    var inB = st.items.filter(function(it){ return it.map === 'main' && it.bloc === bloc; }), cx = 1800, cy = 1200;
+    if (inB.length) { cx = inB.reduce(function(a, it){ return a + it.x; }, 0) / inB.length; cy = inB.reduce(function(a, it){ return a + it.y; }, 0) / inB.length; }
+    var id = 'v-' + norm(tag).toLowerCase(), b = f.querySelector('[type=submit]'); b.disabled = true;
+    saveDoc(id, {kind: 'vanne', tag: tag, bloc: bloc, map: 'main', x: Math.round(cx), y: Math.round(cy), emplacement: txt(fd.get('emplacement')), circuit: '', ref: ''}, 'Vanne créée').then(function(){
+      st.adding = false; renderView();
+      setTimeout(function(){ if (st.byId[id]) { openItem(id, false); st.fix = {x: null, y: null}; renderDetail(); H.toast('Touche la carte à l\'endroit exact de la vanne.'); } }, 300);
+    }).catch(function(){ b.disabled = false; });
+  }
+
+  /* ---------- Fiche ---------- */
+  var dMV = null, dKey = '';
+  function anyOpen(){ return !ui.detail.hidden || !ui.map.hidden || !ui.tour.hidden || !ui.srcv.hidden; }
+  function openItem(id, push){
+    if (!st.byId[id]) return;
+    if (push && st.open && !ui.detail.hidden) st.stack.push(st.open); else if (!push) st.stack = [];
+    st.open = id; st.fix = null; st.edit = false; st.draft = null; st.editErr = null; dKey = '';
+    H.openSheet(ui.detail); ui.detail.querySelector('.scroll').scrollTop = 0; renderDetail();
+  }
+  function backDetail(){
+    st.fix = null; st.edit = false;
+    if (st.stack.length) { st.open = st.stack.pop(); dKey = ''; renderDetail(); }
+    else { st.open = null; H.closeSheet(ui.detail); }
+  }
+  function fact(k, v){ return txt(v) ? '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>' : ''; }
+  function renderDetail(){
+    var it = st.byId[st.open]; if (!it) { if (!ui.detail.hidden) backDetail(); return; }
+    ui.dTitle.textContent = it.tag;
+    ui.dBack.textContent = st.stack.length ? 'Retour' : (!ui.tour.hidden ? 'Tournée' : !ui.map.hidden ? 'Carte' : 'Liste');
+    ui.dEdit.hidden = !H.canWrite() || st.edit || !!st.fix;
+    var inT = st.tour.items.indexOf(it.id) >= 0, ref = refItem(it), h = '';
+    h += '<div id="off-dmap-slot"></div>';
+    if (st.fix) h += '<div class="off-fix"><span>' + (st.fix.x == null ? 'Touche la carte à l\'endroit exact.' : 'Nouvelle position marquée d\'une croix rouge.') + '</span><div class="row">' +
+      '<button type="button" class="btn primary" data-ofix="save"' + (st.fix.x == null ? ' disabled' : '') + ' style="background:#121B22;color:#fff;border-color:#121B22">Enregistrer la position</button><button type="button" class="btn ghost" data-ofix="cancel">Annuler</button></div></div>';
+    if (it.kind === 'vanne') h += '<div class="off-loc"><span class="k">Où la trouver</span><span class="v">' + esc(txt(it.emplacement) || 'Emplacement à compléter') + '</span></div>';
+    else if (it.kind === 'bac') h += '<div class="off-loc"><span class="k">Produit</span><span class="v">' + esc(txt(it.produit) || 'Non renseigné') + '</span></div>';
+    else h += '<div class="off-loc"><span class="k">Service</span><span class="v">' + esc(txt(it.service) || 'Non renseigné') + '</span></div>';
+    if (st.edit) {
+      var dr = st.draft || {}, ev = function(k){ return dr[k] != null ? dr[k] : (it[k] || ''); }, er = st.editErr;
+      h += '<form class="off-edit" id="off-eform"><label>Repère<input name="tag" value="' + esc(ev('tag')) + '" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" style="font-family:var(--f-mono);font-weight:800;font-size:1.1rem"></label>' +
+        (er ? '<p class="off-warn">' + esc(er.msg) + (er.id ? ' <button type="button" class="btn ghost" data-oopen="' + esc(er.id) + '" style="min-height:34px;padding:0 10px">Ouvrir cette fiche</button>' : '') + '</p>' : '') +
+        '<label>Emplacement<textarea name="emplacement" rows="3">' + esc(ev('emplacement')) + '</textarea></label>' +
+        (it.kind === 'bac' ? '<label>Produit<input name="produit" value="' + esc(ev('produit')) + '"></label>' : '') +
+        '<label>Notes<textarea name="notes" rows="3">' + esc(ev('notes')) + '</textarea></label>' +
+        '<div class="off-btns"><button type="submit" class="btn primary">Enregistrer</button><button type="button" class="btn ghost" data-oedit="cancel">Annuler</button></div></form>';
+    }
+    h += '<dl class="off-facts">' + fact('Type', KIND[it.kind]) + fact('Bloc', it.bloc) + fact("Numéro d'origine", it.origTag) +
+      (it.kind === 'bac' ? '' : '') +
+      (it.kind !== 'vanne' && txt(it.emplacement) ? fact('Emplacement', it.emplacement) : '') +
+      (it.kind === 'pompe' ? fact('Sous-station', it.sst) + fact('Tension', it.tension) + fact('Débit nominal', it.debit) : '') +
+      (ref ? '<dt>Repère proche</dt><dd><button type="button" data-oopen="' + esc(ref.id) + '">' + esc(ref.tag) + '</button></dd>' : fact('Repère proche', it.ref)) +
+      fact('Circuit', it.circuit) + fact('Notes', it.notes) + '</dl>' + srcHtml(it);
+    var near = st.items.filter(function(o){ return o !== it && o.map === it.map && Math.hypot(o.x - it.x, o.y - it.y) < 230; })
+      .sort(function(a, b){ return Math.hypot(a.x - it.x, a.y - it.y) - Math.hypot(b.x - it.x, b.y - it.y); }).slice(0, 10);
+    if (near.length) h += '<h3 class="off-sec-h">Autour</h3><div class="off-near">' + near.map(function(o){ return '<button type="button" data-oopen="' + esc(o.id) + '">' + esc(o.tag) + '</button>'; }).join('') + '</div>';
+    if (it.photo) h += '<button type="button" class="off-photo" data-ozoom="' + esc(it.photo) + '" style="all:unset;display:block;cursor:zoom-in"><img src="' + H.url(it.photo) + '" alt="Photo de ' + esc(it.tag) + '" loading="lazy"></button>';
+    if (inT && it.kind === 'vanne') h += '<div class="off-loc" style="border-left-color:var(--fg)"><span class="k">Dans ta tournée</span>' + actBtns(it, 'data-odact') + '</div>';
+    h += '<div class="off-btns">' + (it.map === 'main' ? '<button type="button" class="btn ' + (inT ? 'ghost' : 'primary') + '" data-otour="' + esc(it.id) + '">' + (inT ? 'Retirer de la tournée' : 'Ajouter à la tournée') + '</button>' : '') +
+      (H.canWrite() && !st.fix ? '<button type="button" class="btn ghost" data-ofix="start">Corriger la position</button><button type="button" class="btn ghost" data-ophoto="1">' + (it.photo ? 'Changer la photo' : 'Ajouter une photo') + '</button>' : '') + '</div>';
+    if (it.custom && H.canWrite()) h += '<div class="off-btns"><button type="button" class="btn ghost" data-odel="1" style="color:var(--danger)">Supprimer cette fiche</button></div>';
+    if (it.edited && H.canWrite() && !it.custom) h += '<p class="off-msg" style="font-size:.85rem">Fiche modifiée par toi. <button type="button" class="btn ghost" data-oreset="1" style="min-height:34px;padding:0 10px">Revenir à l\'origine</button></p>';
+    ui.dBody.innerHTML = h;
+    if (!dMV) { var box = document.createElement('div'); dMV = new MV(box, {onTap: onDetailTap, onRecenter: function(){ var x = st.byId[st.open]; if (x) dMV.show(x.x, x.y, x.map === 'main' ? 560 : 380); }}); }
+    $o('off-dmap-slot').replaceWith(dMV.box);
+    dMV.box.classList.toggle('fixing', !!st.fix);
+    if (dMV.setMap(it.map)) {
+      var marks = itemMarks(it, {near: true});
+      if (st.fix && st.fix.x != null) marks.push({t: 'cross', x: st.fix.x, y: st.fix.y});
+      dMV.set(marks);
+      var k = it.id + '|' + it.map + '|' + it.x + ',' + it.y;
+      if (dKey !== k) { dKey = k; requestAnimationFrame(function(){ dMV.show(it.x, it.y, it.map === 'main' ? 560 : 380); }); }
+    }
+  }
+  function onDetailTap(x, y, sx, sy){
+    var it = st.byId[st.open]; if (!it) return;
+    if (st.fix) { st.fix.x = Math.round(x * 10) / 10; st.fix.y = Math.round(y * 10) / 10; renderDetail(); return; }
+    var hit = hitTest(dMV, x, y); if (hit && hit !== it) openItem(hit.id, true);
+  }
+  function hitTest(mv, x, y){
+    var best = null, bd = Infinity, key = mv.key;
+    st.items.forEach(function(o){
+      if (o.map !== key) return;
+      var d = Math.hypot(o.x - x, o.y - y), lim = o.kind === 'bac' ? (o.r || 10) + 6 : 16 / mv.s;
+      if (d <= lim && d < bd) { bd = d; best = o; }
+    });
+    return best;
+  }
+
+  /* ---------- Carte plein écran ---------- */
+  var mMV = null, mKey = 'main';
+  function openMap(){
+    H.openSheet(ui.map);
+    if (!mMV) { var box = document.createElement('div'); box.style.flex = '1'; box.style.border = '0'; ui.mBox.appendChild(box);
+      mMV = new MV(box, {onTap: function(x, y){ var hit = hitTest(mMV, x, y); if (hit) openItem(hit.id, false); }}); }
+    showMapKey(mKey, true);
+  }
+  function showMapKey(key, fit){
+    mKey = key; ui.mSwitch.textContent = 'Autre plan'; ui.mSwitch.hidden = !(mapMeta('pegase') && mapMeta('main'));
+    var mm = mapMeta(key); ui.mTitle.textContent = key === 'main' ? 'Carte des offsites' : (mm && mm.label) || 'Autre plan';
+    if (!mMV.setMap(key)) return;
+    var marks = [];
+    st.items.forEach(function(o){ if (o.map === key && o.kind === 'vanne') marks.push({t: 'dot', x: o.x, y: o.y, r: 5, c: '#B4490F', label: o.tag}); });
+    mMV.set(marks);
+    if (fit) requestAnimationFrame(function(){ mMV.fit(); });
+  }
+
+  /* ---------- Tournée : réseau de rues et ordre le plus court ---------- */
+  var G = null;
+  function graph(){
+    if (G) return G;
+    var g = st.base && st.base.graph && st.base.graph.main; if (!g) return null;
+    var adj = g.nodes.map(function(){ return []; });
+    g.edges.forEach(function(e){ var a = g.nodes[e[0]], b = g.nodes[e[1]], w = Math.hypot(a[0] - b[0], a[1] - b[1]); adj[e[0]].push([e[1], w]); adj[e[1]].push([e[0], w]); });
+    G = {nodes: g.nodes, edges: g.edges, adj: adj}; return G;
+  }
+  function project(g, p){
+    var best = null;
+    g.edges.forEach(function(e, k){
+      var a = g.nodes[e[0]], b = g.nodes[e[1]], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy, L = Math.sqrt(L2);
+      var t = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+      var q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      if (!best || d < best.off) best = {off: d, q: q, a: e[0], b: e[1], k: k, la: t * L, lb: (1 - t) * L, t: t, L: L};
+    });
+    return best;
+  }
+  function dijkstra(g, src){
+    var n = g.nodes.length, d = [], pr = [], done = [], i;
+    for (i = 0; i < n; i++) { d.push(Infinity); pr.push(-1); done.push(false); }
+    src.forEach(function(s){ if (s[1] < d[s[0]]) { d[s[0]] = s[1]; pr[s[0]] = -2; } });
+    for (;;) {
+      var u = -1, bd = Infinity;
+      for (i = 0; i < n; i++) if (!done[i] && d[i] < bd) { bd = d[i]; u = i; }
+      if (u < 0) break; done[u] = true;
+      g.adj[u].forEach(function(e){ var nd = d[u] + e[1]; if (nd < d[e[0]]) { d[e[0]] = nd; pr[e[0]] = u; } });
+    }
+    return {d: d, pr: pr};
+  }
+  function legs(g, P){
+    var pj = P.map(function(p){ return project(g, p); });
+    var dj = pj.map(function(q){ return dijkstra(g, [[q.a, q.off + q.la], [q.b, q.off + q.lb]]); });
+    var n = P.length, D = [], how = [];
+    for (var i = 0; i < n; i++) { D.push([]); how.push([]); for (var j = 0; j < n; j++) {
+      if (i === j) { D[i].push(0); how[i].push(null); continue; }
+      var qi = pj[i], qj = pj[j], best = Infinity, h = null;
+      var va = dj[i].d[qj.a] + qj.la + qj.off, vb = dj[i].d[qj.b] + qj.lb + qj.off;
+      if (va <= vb) { best = va; h = {via: qj.a}; } else { best = vb; h = {via: qj.b}; }
+      if (qi.k === qj.k) { var along = qi.off + Math.abs(qi.t - qj.t) * qi.L + qj.off; if (along < best) { best = along; h = {same: true}; } }
+      var eu = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
+      if (eu < 60 && eu * 1.1 < best) { best = eu * 1.1; h = {direct: true}; }
+      D[i].push(best); how[i].push(h);
+    } }
+    function line(i, j){
+      var h = how[i][j], qi = pj[i], qj = pj[j];
+      if (!h || h.direct) return [P[i], P[j]];
+      if (h.same) return [P[i], qi.q, qj.q, P[j]];
+      var seq = [], u = h.via, pr = dj[i].pr, guard = 0;
+      while (u >= 0 && guard++ < 999) { seq.push(g.nodes[u]); if (pr[u] === -2) break; u = pr[u]; }
+      seq.reverse();
+      return [P[i], qi.q].concat(seq, [qj.q, P[j]]);
+    }
+    return {D: D, line: line};
+  }
+  /* Coût d'un ordre : départ éventuel, arrêts, puis arrivée (point) ou retour au départ */
+  function pathCost(D, ord, s, back, e){
+    var c = 0, prev = s;
+    ord.forEach(function(k){ if (prev != null) c += D[prev][k]; prev = k; });
+    if (ord.length) { var last = ord[ord.length - 1]; if (e && e.p != null) c += D[last][e.p]; else if (back && s != null) c += D[last][s]; }
+    return c;
+  }
+  /* s : index du départ dans D (ou null) ; e : {g: arrêt imposé en dernier} ou {p: point d'arrivée} ou null */
+  function solve(D, m, s, back, e){
+    var idx = [], i; for (i = 0; i < m; i++) idx.push(i);
+    var eg = e && e.g != null ? e.g : null, ep = e && e.p != null ? e.p : null;
+    if (m <= 1) return idx;
+    function tail(j){ return ep != null ? D[j][ep] : (back && s != null ? D[j][s] : 0); }
+    if (m <= 11) {
+      var N = 1 << m, dp = new Float64Array(N * m).fill(Infinity), par = new Int16Array(N * m).fill(-1);
+      for (i = 0; i < m; i++) if (eg == null || i !== eg) dp[(1 << i) * m + i] = s != null ? D[s][i] : 0;
+      for (var mask = 1; mask < N; mask++) for (var j = 0; j < m; j++) {
+        var v = dp[mask * m + j]; if (!(mask & (1 << j)) || v === Infinity) continue;
+        for (var k = 0; k < m; k++) {
+          if (mask & (1 << k)) continue;
+          var nm = mask | (1 << k);
+          if (eg != null && k === eg && nm !== N - 1) continue;
+          var nv = v + D[j][k]; if (nv < dp[nm * m + k]) { dp[nm * m + k] = nv; par[nm * m + k] = j; }
+        }
+      }
+      var full = N - 1, bj = -1, bv = Infinity;
+      for (j = 0; j < m; j++) { if (eg != null && j !== eg) continue; var tv = dp[full * m + j] + tail(j); if (tv < bv) { bv = tv; bj = j; } }
+      if (bj < 0) return idx;
+      var ord = [], cur = bj, msk = full;
+      while (cur >= 0) { ord.push(cur); var p = par[msk * m + cur]; msk &= ~(1 << cur); cur = p; }
+      return ord.reverse();
+    }
+    var free = idx.filter(function(x){ return x !== eg; });
+    var best = null, bc = Infinity, starts = s != null ? [null] : free;
+    function full2(o){ return eg != null ? o.concat([eg]) : o; }
+    starts.forEach(function(s0){
+      var left = free.slice(), ord = [], prev = s;
+      if (s0 != null) { ord.push(s0); left.splice(left.indexOf(s0), 1); prev = s0; }
+      while (left.length) { var bi = 0, bd = Infinity; left.forEach(function(k, ii){ var d = prev == null ? 0 : D[prev][k]; if (d < bd) { bd = d; bi = ii; } }); prev = left[bi]; ord.push(prev); left.splice(bi, 1); }
+      var improved = true, guard = 0;
+      while (improved && guard++ < 60) { improved = false;
+        for (var a = 0; a < ord.length - 1; a++) for (var b = a + 1; b < ord.length; b++) {
+          var t = ord.slice(0, a).concat(ord.slice(a, b + 1).reverse(), ord.slice(b + 1));
+          if (pathCost(D, full2(t), s, back, e) + 1e-6 < pathCost(D, full2(ord), s, back, e)) { ord = t; improved = true; }
+        } }
+      var c = pathCost(D, full2(ord), s, back, e); if (c < bc) { bc = c; best = full2(ord); }
+    });
+    return best;
+  }
+  function tourItems(){ return st.tour.items.map(function(id){ return st.byId[id]; }).filter(Boolean); }
+  function endItem(){ var e = st.tour.end; return e && e.id ? st.byId[e.id] || null : null; }
+  function endPoint(){ var e = st.tour.end; if (!e) return null; if (e.id) { var it = st.byId[e.id]; return it && it.map === 'main' ? [it.x, it.y] : null; } return e.x != null ? [e.x, e.y] : null; }
+  function compute(){
+    var g = graph(), items = tourItems().filter(function(it){ return it.map === 'main'; });
+    if (!g || !items.length) { st.calc = null; return; }
+    var groups = [];
+    items.forEach(function(it){
+      var gr = null; groups.forEach(function(x){ if (!gr && Math.hypot(x.x - it.x, x.y - it.y) < 16) gr = x; });
+      if (gr) gr.items.push(it); else groups.push({x: it.x, y: it.y, items: [it]});
+    });
+    var P = groups.map(function(x){ return [x.x, x.y]; }), sIdx = null, e = null, T = st.tour;
+    if (T.start) { P.push([T.start.x, T.start.y]); sIdx = P.length - 1; }
+    var ei = endItem();
+    if (ei) { groups.forEach(function(gp, i){ if (gp.items.indexOf(ei) >= 0) e = {g: i}; }); }
+    else if (T.end && T.end.x != null) { P.push([T.end.x, T.end.y]); e = {p: P.length - 1}; }
+    var L = legs(g, P), m = groups.length, back = !e && T.back && sIdx != null, ord;
+    if (T.keepOrder) {
+      ord = groups.map(function(_, i){ return i; });
+      if (e && e.g != null) { ord.splice(ord.indexOf(e.g), 1); ord.push(e.g); }
+    } else ord = solve(L.D, m, sIdx, back, e);
+    var lines = [], prev = sIdx, total = 0;
+    ord.forEach(function(k){ if (prev != null) { lines.push(L.line(prev, k)); total += L.D[prev][k]; } prev = k; });
+    var last = ord[ord.length - 1];
+    if (e && e.p != null && ord.length) { lines.push(L.line(last, e.p)); total += L.D[last][e.p]; }
+    else if (back && ord.length) { lines.push(L.line(last, sIdx)); total += L.D[last][sIdx]; }
+    st.calc = {stops: ord.map(function(k){ return groups[k]; }), lines: lines, total: total, sig: sig()};
+  }
+  function sig(){ var T = st.tour; return JSON.stringify([T.items, T.keepOrder, T.back, T.start, T.end]); }
+  function tourDoc(){ var T = st.tour; return {items: T.items, keepOrder: T.keepOrder, back: T.back, start: T.start || null, end: T.end || null, act: T.act || {}, done: T.done || {}}; }
+  function persistTour(){
+    lsSet('off_tour_v1', JSON.stringify(st.tour));
+    clearTimeout(st.tourTimer);
+    st.tourTimer = setTimeout(function(){
+      st.tourTimer = null;
+      if (!H.db() || !H.canWrite()) return;
+      H.write('tournees', '_courante', Object.assign(tourDoc(), {updatedAt: now()})).catch(function(){});
+    }, 700);
+  }
+  function toggleTour(id){
+    var i = st.tour.items.indexOf(id), T = st.tour;
+    if (i >= 0) {
+      T.items.splice(i, 1); delete T.done[id]; if (T.act) delete T.act[id];
+      if (T.end && T.end.id === id) T.end = null;
+      H.toast('Retirée de la tournée');
+    } else { T.items.push(id); H.toast('Ajoutée à la tournée (' + T.items.length + ')'); }
+    st.calc = null; persistTour(); refresh(true);
+  }
+  function setAct(id, v){
+    var T = st.tour; if (!T.act) T.act = {};
+    if (T.act[id] === v) delete T.act[id]; else T.act[id] = v;
+    persistTour();
+  }
+  function actBtns(it, attr){
+    if (it.kind !== 'vanne') return '';
+    var v = st.tour.act && st.tour.act[it.id];
+    return '<div class="off-act" role="group" aria-label="Action sur ' + esc(it.tag) + '">' +
+      '<button type="button" class="ao" ' + attr + '="O" data-oid="' + esc(it.id) + '" aria-pressed="' + (v === 'O') + '">Ouvrir</button>' +
+      '<button type="button" class="af" ' + attr + '="F" data-oid="' + esc(it.id) + '" aria-pressed="' + (v === 'F') + '">Fermer</button>' +
+      (v ? '' : '<span class="tbd">à définir</span>') + '</div>';
+  }
+  function actLabel(it){
+    var v = st.tour.act && st.tour.act[it.id], d = !!st.tour.done[it.id];
+    if (!v) return '';
+    return d ? (v === 'O' ? 'Ouverte ✓' : 'Fermée ✓') : (v === 'O' ? 'À ouvrir' : 'À fermer');
+  }
+
+  var tMV = null;
+  function openTour(){ H.openSheet(ui.tour); ui.tour.querySelector('.scroll').scrollTop = 0; if (st.tour.items.length) compute(); renderTour(true); }
+  function sBtn(act, label){ return '<button type="button" class="btn ghost" data-ot="' + act + '" style="min-height:36px;padding:0 10px">' + label + '</button>'; }
+  function renderTour(refit){
+    var T = st.tour, items = tourItems(), off = items.filter(function(it){ return it.map !== 'main'; }), h = '';
+    if (!T.act) T.act = {};
+    if (!items.length) {
+      h += '<p class="off-msg">Ta tournée est vide. Dans la liste ou sur une fiche, touche <b>+</b> ou <b>Ajouter à la tournée</b> pour chaque vanne à manœuvrer.</p>';
+    } else {
+      if (st.calc && st.calc.sig !== sig()) st.calc = null;
+      var ei = endItem(), mainItems = items.filter(function(it){ return it.map === 'main'; });
+      h += '<div id="off-tmap-slot"></div>';
+      h += '<div class="off-opts">' +
+        '<div class="off-start"><span class="lab">Départ :</span><span>' + (st.pick === 'start' ? '<b>touche la carte</b>' : T.start ? esc(T.start.label || 'point choisi sur la carte') : 'libre (l\'appli choisit)') + '</span>' +
+        sBtn('pick', st.pick === 'start' ? 'Annuler' : 'Choisir sur la carte') + (T.start ? sBtn('nostart', 'Sans départ') : '') + '</div>' +
+        '<div class="off-start"><span class="lab">Arrivée :</span><span>' + (st.pick === 'end' ? '<b>touche la carte</b>' : ei ? '<b>' + esc(ei.tag) + '</b> en dernier' : T.end ? esc(T.end.label || 'point choisi sur la carte') : 'libre') + '</span></div>' +
+        '<div class="off-start"><select data-ot="endsel" aria-label="Finir par" class="off-sel"><option value="">Finir par…</option>' +
+          mainItems.map(function(it){ return '<option value="' + esc(it.id) + '"' + (ei === it ? ' selected' : '') + '>' + esc(it.tag) + (it.kind === 'pompe' ? ' (pompe)' : '') + '</option>'; }).join('') + '</select>' +
+          sBtn('pickend', st.pick === 'end' ? 'Annuler' : 'Sur la carte') + (T.end ? sBtn('noend', 'Sans arrivée') : '') + '</div>' +
+        '<label class="off-sw"><input type="checkbox" data-ot="keep"' + (T.keepOrder ? ' checked' : '') + '> Garder mon ordre (manœuvre à faire dans un ordre précis)</label>' +
+        (T.start && !T.end ? '<label class="off-sw"><input type="checkbox" data-ot="back"' + (T.back ? ' checked' : '') + '> Revenir au point de départ</label>' : '') + '</div>';
+      h += '<div class="off-btns"><button type="button" class="btn primary" data-ot="calc">' + (T.keepOrder ? 'Tracer le trajet dans mon ordre' : 'Calculer l\'ordre le plus court') + '</button></div>';
+      if (T.keepOrder) h += '<p class="off-msg" style="font-size:.88rem">L\'appli suit ton ordre et trace le chemin. Utilise ↑ ↓ pour le régler' + (ei ? ' ; ' + esc(ei.tag) + ' reste en dernier' : '') + '.</p>';
+      else h += '<p class="off-msg" style="font-size:.88rem">L\'appli optimise seulement la marche. Si la manœuvre impose un ordre, coche « Garder mon ordre ».</p>';
+      if (off.length) h += '<p class="off-warn">' + off.map(function(o){ return esc(o.tag); }).join(', ') + ' : sur un autre plan, pas compté dans le trajet.</p>';
+      var rows = [];
+      if (st.calc) {
+        st.calc.stops.forEach(function(gp, i){ gp.items.forEach(function(it){ rows.push({it: it, no: i + 1}); }); });
+      } else mainItems.forEach(function(it){ rows.push({it: it, no: ''}); });
+      var nO = 0, nF = 0, nU = 0, doneN = 0;
+      rows.forEach(function(r){ if (r.it.kind !== 'vanne') return; var v = T.act[r.it.id]; if (v === 'O') nO++; else if (v === 'F') nF++; else nU++; });
+      var parts = []; if (nO) parts.push(nO + ' à ouvrir'); if (nF) parts.push(nF + ' à fermer'); if (nU) parts.push(nU + ' à définir');
+      h += '<h3 class="off-sec-h">' + (st.calc ? 'Dans l\'ordre du trajet' : 'Vannes à manœuvrer') + '</h3>';
+      if (parts.length) h += '<p class="off-sum">' + parts.map(function(p, i){ return '<span class="' + (/ouvrir/.test(p) ? 'o' : /fermer/.test(p) ? 'f' : 'u') + '">' + p + '</span>'; }).join('') + '</p>';
+      h += '<ol class="off-stops">' + rows.map(function(r){
+        var dn = !!T.done[r.it.id], al = actLabel(r.it), isEnd = ei === r.it; if (dn) doneN++;
+        return '<li class="off-stop' + (dn ? ' done' : '') + '"><span class="no">' + (r.no || '·') + '</span><span class="m" data-oopen="' + esc(r.it.id) + '" role="button" tabindex="0"><span class="tg">' + esc(r.it.tag) +
+            (al ? ' <span class="al ' + (T.act[r.it.id] === 'O' ? 'o' : 'f') + '">' + al + '</span>' : '') + (isEnd ? ' <span class="al e">Arrivée</span>' : '') + '</span><span class="sb">' + esc(sub(r.it)) + '</span></span>' +
+          (T.keepOrder && !st.calc ? '<button type="button" class="ib" data-ot="up" data-oid="' + esc(r.it.id) + '" aria-label="Monter">↑</button><button type="button" class="ib" data-ot="down" data-oid="' + esc(r.it.id) + '" aria-label="Descendre">↓</button>' : '') +
+          '<input type="checkbox" class="ck" data-ot="done" data-oid="' + esc(r.it.id) + '"' + (dn ? ' checked' : '') + ' aria-label="Faite"><button type="button" class="ib" data-ot="rm" data-oid="' + esc(r.it.id) + '" aria-label="Retirer">×</button>' +
+          actBtns(r.it, 'data-oact') + '</li>';
+      }).join('') + '</ol>';
+      if (doneN) h += '<p class="off-msg" style="font-size:.88rem">' + doneN + ' sur ' + rows.length + ' faite' + (doneN > 1 ? 's' : '') + '.</p>';
+      h += '<div class="off-btns"><button type="button" class="btn ghost" data-ot="save">Enregistrer cette tournée</button><button type="button" class="btn ghost" data-ot="clear">Vider</button></div>';
+      if (st.saveName) h += '<form class="off-edit" id="off-tname"><label>Nom de la tournée<input name="n" placeholder="Ex. : Tournée du matin" required></label><div class="off-btns"><button type="submit" class="btn primary">Enregistrer</button><button type="button" class="btn ghost" data-ot="nosave">Annuler</button></div></form>';
+    }
+    var saved = Object.keys(st.tours).filter(function(k){ return k !== '_courante'; }).map(function(k){ return st.tours[k]; })
+      .sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || ''), 'fr'); });
+    if (saved.length) h += '<h3 class="off-sec-h">Mes tournées</h3><div class="off-saved">' + saved.map(function(t){
+      return '<div class="it"><b>' + esc(t.name || 'Sans nom') + ' <span class="off-msg" style="font-weight:600">· ' + (t.items || []).length + '</span></b><button type="button" class="btn ghost" data-ot="load" data-oid="' + esc(t.id) + '" style="min-height:36px;padding:0 10px">Charger</button><button type="button" class="ib" data-ot="del" data-oid="' + esc(t.id) + '" aria-label="Supprimer" style="width:36px;height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)">×</button></div>';
+    }).join('') + '</div>';
+    ui.tBody.innerHTML = h;
+    var slot = $o('off-tmap-slot');
+    if (slot) {
+      if (!tMV) { var box = document.createElement('div'); tMV = new MV(box, {onTap: onTourTap, onRecenter: fitTour}); }
+      slot.replaceWith(tMV.box);
+      tMV.box.classList.toggle('fixing', !!st.pick);
+      if (tMV.setMap('main')) { drawTour(); if (refit) requestAnimationFrame(fitTour); }
+    }
+  }
+  function drawTour(){
+    if (!tMV) return;
+    var marks = [], route = null, T = st.tour;
+    function act(gp){ var a = {}; gp.items.forEach(function(it){ var v = T.act && T.act[it.id]; if (v) a[v] = 1; }); return a.O && a.F ? 'OF' : a.O ? 'O' : a.F ? 'F' : ''; }
+    if (st.calc) {
+      route = {lines: st.calc.lines};
+      st.calc.stops.forEach(function(gp, i){ marks.push({t: 'num', x: gp.x, y: gp.y, n: String(i + 1), act: act(gp), done: gp.items.every(function(it){ return T.done[it.id]; })}); });
+    } else tourItems().forEach(function(it){ if (it.map === 'main') marks.push({t: 'dot', x: it.x, y: it.y, r: 8, c: T.act && T.act[it.id] === 'O' ? '#2E7D4F' : T.act && T.act[it.id] === 'F' ? '#B42318' : '#7C8790', label: it.tag}); });
+    if (T.start) marks.push({t: 'start', x: T.start.x, y: T.start.y});
+    var ep = endPoint(); if (ep) marks.push({t: 'end', x: ep[0], y: ep[1]});
+    tMV.set(marks, route);
+  }
+  function fitTour(){
+    if (!tMV) return;
+    var pts = tourItems().filter(function(it){ return it.map === 'main'; }).map(function(it){ return [it.x, it.y]; });
+    if (st.tour.start) pts.push([st.tour.start.x, st.tour.start.y]);
+    var ep = endPoint(); if (ep) pts.push(ep);
+    tMV.showAll(pts, 120);
+  }
+  function onTourTap(x, y){
+    if (st.pick) {
+      var hit = hitTest(tMV, x, y), T = st.tour;
+      var p = {x: Math.round(x), y: Math.round(y), label: hit ? 'près de ' + hit.tag : 'point choisi sur la carte'};
+      if (st.pick === 'start') T.start = p;
+      else if (hit && T.items.indexOf(hit.id) >= 0) T.end = {id: hit.id};
+      else { T.end = p; T.back = false; }
+      st.pick = null; st.calc = null; persistTour(); renderTour(false); return;
+    }
+    var h2 = hitTest(tMV, x, y); if (h2) openItem(h2.id, false);
+  }
+  function onTourAct(a, e){
+    var act = a.getAttribute('data-ot'), id = a.getAttribute('data-oid'), T = st.tour, i;
+    if (act === 'pick' || act === 'pickend') {
+      var want = act === 'pick' ? 'start' : 'end'; st.pick = st.pick === want ? null : want; renderTour(false);
+      if (st.pick) H.toast(want === 'start' ? 'Touche la carte à l\'endroit d\'où tu pars.' : 'Touche la carte là où tu veux finir (par exemple près de la pompe).');
+      return;
+    }
+    if (act === 'nostart') { T.start = null; T.back = false; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'noend') { T.end = null; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'endsel') { T.end = a.value ? {id: a.value} : null; if (T.end) T.back = false; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'keep') { T.keepOrder = a.checked; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'back') { T.back = a.checked; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'calc') { compute(); persistTour(); renderTour(true); if (st.calc) H.toast(st.calc.stops.length + ' arrêt' + (st.calc.stops.length > 1 ? 's' : '') + ' sur le trajet'); return; }
+    if (act === 'done') { if (a.checked) T.done[id] = true; else delete T.done[id]; persistTour(); renderTour(false); return; }
+    if (act === 'rm') { toggleTour(id); renderTour(false); return; }
+    if (act === 'up' || act === 'down') { i = T.items.indexOf(id); var j = act === 'up' ? i - 1 : i + 1; if (i < 0 || j < 0 || j >= T.items.length) return; T.items[i] = T.items[j]; T.items[j] = id; st.calc = null; persistTour(); renderTour(false); return; }
+    if (act === 'clear') { if (!confirmClear(a)) return; st.tour = {items: [], keepOrder: T.keepOrder, back: false, start: null, end: null, act: {}, done: {}}; st.calc = null; persistTour(); refresh(true); return; }
+    if (act === 'save') { st.saveName = true; renderTour(false); var f = $o('off-tname'); if (f) f.querySelector('input').focus(); return; }
+    if (act === 'nosave') { st.saveName = false; renderTour(false); return; }
+    if (act === 'load') {
+      var t = st.tours[id]; if (!t) return;
+      var its = (t.items || []).filter(function(x){ return st.byId[x]; }), ac = {};
+      Object.keys(t.act || {}).forEach(function(k){ if (its.indexOf(k) >= 0) ac[k] = t.act[k]; });
+      st.tour = {items: its, keepOrder: !!t.keepOrder, back: !!t.back, start: t.start || null, end: t.end && (!t.end.id || its.indexOf(t.end.id) >= 0) ? t.end : null, act: ac, done: {}};
+      compute(); persistTour(); renderTour(true); H.toast('Tournée « ' + (t.name || '') + ' » chargée'); return;
+    }
+    if (act === 'del') {
+      if (a.getAttribute('data-armed') !== '1') { a.setAttribute('data-armed', '1'); a.textContent = 'Sûr ?'; a.style.width = 'auto'; a.style.padding = '0 8px'; return; }
+      if (H.db() && H.canWrite()) H.remove('tournees', id).then(function(){ H.toast('Tournée supprimée'); }).catch(function(err){ H.toast(H.errText(err)); });
+      return;
+    }
+  }
+  function confirmClear(a){ if (a.getAttribute('data-armed') === '1') return true; a.setAttribute('data-armed', '1'); a.textContent = 'Vider : sûr ?'; return false; }
+
+  /* ---------- Événements ---------- */
+  function init(){
+    ui = {view: $o('off-view'), kinds: $o('off-kinds'), msg: $o('off-msg'), list: $o('off-list'), prev: $o('off-prev'), prevT: $o('off-prev-t'), prevS: $o('off-prev-s'),
+      prevOpen: $o('off-prev-open'), prevMap: $o('off-prev-map'), tourN: $o('off-tour-n'),
+      detail: $o('off-detail'), dTitle: $o('off-d-title'), dBody: $o('off-dbody'), dEdit: $o('off-d-edit'), dBack: $o('off-d-back-label'), photoIn: $o('off-photo-in'),
+      map: $o('off-map'), mBox: $o('off-m-box'), mTitle: $o('off-m-title'), mSwitch: $o('off-m-switch'), tour: $o('off-tour'), tBody: $o('off-tbody'),
+      srcv: $o('off-srcv'), sBox: $o('off-s-box'), sTitle: $o('off-s-title'), sCap: $o('off-s-cap')};
+    $o('off-s-close').addEventListener('click', function(){ H.closeSheet(ui.srcv); });
+    ui.msg.addEventListener('click', function(e){ if (e.target.closest('[data-oretry]')) retry(); });
+    ui.kinds.addEventListener('click', function(e){ var b = e.target.closest('[data-okind]'); if (!b) return; st.kind = b.getAttribute('data-okind'); st.limit = 60; renderView(); });
+    ui.list.addEventListener('click', function(e){
+      var t = e.target.closest('[data-otour]'); if (t) { e.stopPropagation(); toggleTour(t.getAttribute('data-otour')); return; }
+      if (e.target.closest('[data-omore]')) { st.limit += 120; renderView(); return; }
+      var ad = e.target.closest('[data-oadd]'); if (ad) { st.adding = ad.getAttribute('data-oadd') || true; renderView(); var fi = $o('off-aform'); if (fi) fi.querySelector('textarea').focus(); return; }
+      if (e.target.closest('[data-oadd-cancel]')) { st.adding = false; renderView(); return; }
+      if (e.target.closest('form')) return;
+      var r = e.target.closest('[data-oid]'); if (r) openItem(r.getAttribute('data-oid'), false);
+    });
+    ui.list.addEventListener('keydown', function(e){ if (e.key === 'Enter') { var r = e.target.closest('[data-oid]'); if (r) openItem(r.getAttribute('data-oid'), false); } });
+    ui.list.addEventListener('submit', function(e){ if (e.target.id === 'off-aform') { e.preventDefault(); createValve(e.target); } });
+    ui.prevOpen.addEventListener('click', function(){ openItem(ui.prevOpen.getAttribute('data-oid'), false); });
+    var nb = $o('off-new'); if (nb) nb.addEventListener('click', function(){ st.adding = true; H.setQuery(''); renderView(); var fi = $o('off-aform'); if (fi) fi.querySelector('input').focus(); });
+    $o('off-open-map').addEventListener('click', openMap);
+    $o('off-open-tour').addEventListener('click', openTour);
+    $o('off-d-back').addEventListener('click', backDetail);
+    $o('off-m-close').addEventListener('click', function(){ H.closeSheet(ui.map); });
+    $o('off-t-close').addEventListener('click', function(){ st.pick = null; H.closeSheet(ui.tour); refresh(true); });
+    ui.mSwitch.addEventListener('click', function(){ showMapKey(mKey === 'main' ? 'pegase' : 'main', true); });
+    ui.dEdit.addEventListener('click', function(){
+      st.edit = true; st.draft = null; st.editErr = null; renderDetail();
+      var f = $o('off-eform'), inp = f && f.querySelector('input[name=tag]');
+      if (inp) { inp.focus(); try { var n = inp.value.length; inp.setSelectionRange(n, n); } catch(_){} }
+    });
+    ui.dBody.addEventListener('click', function(e){
+      var o = e.target.closest('[data-oopen]'); if (o) { openItem(o.getAttribute('data-oopen'), true); return; }
+      var da = e.target.closest('[data-odact]'); if (da) { setAct(da.getAttribute('data-oid'), da.getAttribute('data-odact')); renderDetail(); return; }
+      var sv = e.target.closest('[data-osrc]'); if (sv) { openSrc(st.byId[st.open], +sv.getAttribute('data-osrc')); return; }
+      var t = e.target.closest('[data-otour]'); if (t) { toggleTour(t.getAttribute('data-otour')); renderDetail(); return; }
+      var z = e.target.closest('[data-ozoom]'); if (z) { H.zoomPhoto(z.getAttribute('data-ozoom')); return; }
+      if (e.target.closest('[data-ophoto]')) { ui.photoIn.value = ''; ui.photoIn.click(); return; }
+      if (e.target.closest('[data-oedit]')) { st.edit = false; st.draft = null; st.editErr = null; renderDetail(); return; }
+      var dl = e.target.closest('[data-odel]');
+      if (dl) {
+        if (dl.getAttribute('data-armed') !== '1') { dl.setAttribute('data-armed', '1'); dl.textContent = 'Confirmer la suppression'; return; }
+        var did = st.open; if (H.db() && H.canWrite()) H.remove('offsite', did).then(function(){ H.toast('Fiche supprimée'); st.tour.items = st.tour.items.filter(function(x){ return x !== did; }); persistTour(); backDetail(); }).catch(function(err){ H.toast(H.errText(err)); });
+        return;
+      }
+      var rs = e.target.closest('[data-oreset]');
+      if (rs) {
+        if (rs.getAttribute('data-armed') !== '1') { rs.setAttribute('data-armed', '1'); rs.textContent = 'Confirmer'; return; }
+        if (H.db() && H.canWrite()) H.remove('offsite', st.open).then(function(){ H.toast('Fiche remise à l\'origine'); dKey = ''; renderDetail(); }).catch(function(err){ H.toast(H.errText(err)); });
+        return;
+      }
+      var f = e.target.closest('[data-ofix]');
+      if (f) {
+        var act = f.getAttribute('data-ofix'), it = st.byId[st.open];
+        if (act === 'start') { st.fix = {x: null, y: null}; st.edit = false; renderDetail(); ui.detail.querySelector('.scroll').scrollTop = 0; H.toast('Touche la carte à l\'endroit exact.'); }
+        else if (act === 'cancel') { st.fix = null; renderDetail(); }
+        else if (act === 'save' && it && st.fix && st.fix.x != null) {
+          var p = {x: st.fix.x, y: st.fix.y}; f.disabled = true;
+          saveDoc(it.id, p, 'Position enregistrée').then(function(){ st.fix = null; dKey = ''; renderDetail(); }).catch(function(){ f.disabled = false; });
+        }
+      }
+    });
+    ui.dBody.addEventListener('submit', function(e){
+      if (e.target.id !== 'off-eform') return; e.preventDefault();
+      var it = st.byId[st.open]; if (!it) return;
+      var fd = new FormData(e.target), p = {emplacement: txt(fd.get('emplacement')), notes: txt(fd.get('notes'))};
+      if (fd.has('produit')) p.produit = txt(fd.get('produit'));
+      var nt = txt(fd.get('tag')).toUpperCase().replace(/\s+/g, ' ');
+      st.draft = Object.assign({tag: nt}, p);
+      if (!nt) { st.editErr = {msg: 'Le repère ne peut pas être vide.'}; renderDetail(); return; }
+      if (norm(nt) !== it._n) {
+        var other = st.byNorm[norm(nt)];
+        if (other && other !== it) { st.editErr = {msg: nt + ' existe déjà sur une autre fiche.', id: other.id}; renderDetail(); return; }
+        p.tag = nt;
+      }
+      var b = e.target.querySelector('[type=submit]'); b.disabled = true;
+      saveDoc(it.id, p, p.tag ? 'Numéro corrigé : ' + nt : 'Fiche enregistrée').then(function(){ st.edit = false; st.draft = null; st.editErr = null; renderDetail(); }).catch(function(){ b.disabled = false; });
+    });
+    ui.photoIn.addEventListener('change', function(){
+      var file = ui.photoIn.files && ui.photoIn.files[0], it = st.byId[st.open]; if (!file || !it) return;
+      H.toast('Envoi de la photo…');
+      H.compress(file).then(function(blob){ return H.upload(blob); }).then(function(r){ return saveDoc(it.id, {photo: r.id}, 'Photo enregistrée'); }).catch(function(err){ if (err && err.message !== 'ro') H.toast(H.errText(err)); });
+    });
+    ui.tBody.addEventListener('click', function(e){
+      var o = e.target.closest('[data-oopen]'); if (o) { openItem(o.getAttribute('data-oopen'), false); return; }
+      var oa = e.target.closest('[data-oact]'); if (oa) { setAct(oa.getAttribute('data-oid'), oa.getAttribute('data-oact')); renderTour(false); drawTour(); return; }
+      var a = e.target.closest('[data-ot]'); if (a && a.tagName !== 'INPUT' && a.tagName !== 'SELECT') onTourAct(a, e);
+    });
+    ui.tBody.addEventListener('change', function(e){ var a = e.target.closest('input[data-ot], select[data-ot]'); if (a) onTourAct(a, e); });
+    ui.tBody.addEventListener('submit', function(e){
+      if (e.target.id !== 'off-tname') return; e.preventDefault();
+      var name = txt(new FormData(e.target).get('n')); if (!name) return;
+      if (!H.db() || !H.canWrite()) { H.toast('Enregistrement impossible sur cet affichage.'); return; }
+      var t = now(), T = st.tour;
+      H.write('tournees', H.newId(), Object.assign(tourDoc(), {name: name, items: T.items.slice(), done: {}, createdAt: t, updatedAt: t}))
+        .then(function(){ st.saveName = false; H.toast('Tournée enregistrée'); renderTour(false); }).catch(function(err){ H.toast(H.errText(err)); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      if (!ui.srcv.hidden) H.closeSheet(ui.srcv); else if (!ui.detail.hidden) backDetail(); else if (!ui.tour.hidden) H.closeSheet(ui.tour); else if (!ui.map.hidden) H.closeSheet(ui.map);
+    });
+  }
+
+  function typing(box){ var a = document.activeElement; return !!(a && box.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox'); }
+  function refresh(tourOnly){
+    if (!ui.view) return;
+    if (H.isActive()) renderView(); else if (ui.tourN) ui.tourN.textContent = st.tour.items.length;
+    var n = document.querySelector('[data-otn]'); if (n) n.textContent = st.items.length;
+    if (!ui.detail.hidden && !tourOnly && !typing(ui.dBody)) renderDetail();
+    if (!ui.tour.hidden && !typing(ui.tBody)) renderTour(false);
+    if (!ui.map.hidden && mMV && !tourOnly) showMapKey(mKey, false);
+  }
+  var saved = null;
+  function show(on){
+    if (on && ui.view.hidden) { saved = H.hostEls().map(function(x){ return x ? x.hidden : true; }); H.hostEls().forEach(function(x){ if (x) x.hidden = true; }); }
+    if (!on && !ui.view.hidden && saved) { H.hostEls().forEach(function(x, i){ if (x) x.hidden = saved[i]; }); saved = null; }
+    ui.view.hidden = !on;
+  }
+  return {
+    init: init, start: start, anyOpen: function(){ return ui.detail ? anyOpen() : false; },
+    render: function(){ show(true); renderView(); }, hide: function(){ if (ui.view) show(false); },
+    refresh: refresh, count: function(){ return st.items.length; },
+    exportAssets: function(){ var c = st.docs._config || st.docs.config, out = []; if (c) { if (c.data) out.push(c.data); if (c.maps) Object.keys(c.maps).forEach(function(k){ if (c.maps[k]) out.push(c.maps[k]); });
+      if (c.srcs) Object.keys(c.srcs).forEach(function(k){ if (c.srcs[k]) out.push(c.srcs[k]); }); }
+      Object.keys(st.docs).forEach(function(k){ var d = st.docs[k]; if (d && d.photo) out.push(d.photo); }); return out; },
+    docs: function(){ return Object.keys(st.docs).map(function(k){ return Object.assign({id: k}, st.docs[k]); }); },
+    tours: function(){ return Object.keys(st.tours).map(function(k){ return Object.assign({}, st.tours[k]); }); },
+    reload: function(){ if (H.reload) H.reload(); }, _st: st, _compute: compute
+  };
+})();
+
+OFF.init();
+var hostRender = render;
+render = function(){
+  if (S.tab === 'offsite') {
+    document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === 'offsite')); });
+    $('.tab-lines').hidden = true; el.tabs.style.setProperty('--ntabs', 4); $('#open-lines').hidden = false;
+    el.q.placeholder = 'N° de bac, vanne ou pompe…';
+    OFF.render();
+  } else { OFF.hide(); hostRender(); }
+};
+
 /* ---------- Démarrage ---------- */
 pSec = new SecCtl('p', 'psection', el.pfm, 'punit');
 render();
 idbOpen().then(function(db){
   IDB = db; S.db = LOCAL_DB; S.assets = LOCAL_ASSETS; S.canWrite = true;
   return loadAll();
-}).then(function(){ render(); }).catch(function(){ S.status = 'error'; render(); });
+}).then(function(){ OFF.start(); render(); }).catch(function(){ S.status = 'error'; render(); });
 })();
 </script>
 </body>
