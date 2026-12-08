@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fichier vannes auto</title>
 <meta name="description" content="Fichier des vannes automatiques, échangeurs et soupapes. Les données restent sur le téléphone.">
 <meta name="theme-color" content="#E8ECEF" media="(prefers-color-scheme: light)">
@@ -634,6 +634,16 @@ html.sun .top{border-bottom:2px solid #000000}
 html.sun .sx-s, html.sun .sx-msg, html.sun .sx-hint{color:#1B252C}
 html.sun .tabs{background:#E9EDF0}
 html.sun .tab{color:#1B252C}
+
+/* Zoom : seulement dans le visualiseur et la carte */
+html{touch-action:pan-x pan-y}
+.zoom-scroll{touch-action:pan-x pan-y; overscroll-behavior:contain}
+.zoom-scroll img{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea{font-size:max(16px, 1em)}
+.zoom-scroll img:not(.fit){max-width:none!important; max-height:none!important}
+.zoom-tools, .zoom-nav{z-index:2}
+.zbtn{background:rgba(10,16,20,.82); box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.zoom-nav{background:rgba(10,16,20,.82); border-radius:24px; padding-right:10px}
 </style>
 </head>
 <body>
@@ -3859,6 +3869,83 @@ var SX = (function(){
   return {init: init, render: function(){ renderView(); }, go: go};
 })();
 SX.init();
+
+
+/* ---------- Zoom : bloqué sur l'appli, pincer / double-tap dans le visualiseur de plans et photos ---------- */
+(function(){
+  var viewer = function(t){ return !!(t && t.closest && (t.closest('#zoom-scroll') || t.closest('.mv'))); };
+  // 1. Plus de zoom de page (iPhone : gestes WebKit ; tous : deux doigts, Ctrl + molette)
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(n){
+    document.addEventListener(n, function(e){ e.preventDefault(); }, {passive: false});
+  });
+  document.addEventListener('touchmove', function(e){
+    if (e.touches && e.touches.length > 1 && !viewer(e.target)) e.preventDefault();
+  }, {passive: false});
+  document.addEventListener('wheel', function(e){ if (e.ctrlKey && !viewer(e.target)) e.preventDefault(); }, {passive: false});
+
+  // 2. Visualiseur : zoom progressif ancré sous les doigts
+  var img = el.zoomImg, box = zoomScroll;
+  function pad(){ var c = getComputedStyle(box); return {l: parseFloat(c.paddingLeft) || 0, r: parseFloat(c.paddingRight) || 0, t: parseFloat(c.paddingTop) || 0, b: parseFloat(c.paddingBottom) || 0}; }
+  function fitW(){
+    var p = pad(), cw = Math.max(50, box.clientWidth - p.l - p.r), ch = Math.max(50, box.clientHeight - p.t - p.b);
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh) return cw;
+    return Math.min(nw, cw, ch * nw / nh);
+  }
+  applyZoom = function(){
+    if (zoomScale <= 1.001) { zoomScale = 1; img.classList.add('fit'); img.style.width = ''; }
+    else { img.classList.remove('fit'); img.style.width = Math.round(fitW() * zoomScale) + 'px'; }
+    zOut.disabled = zoomScale <= 1; zIn.disabled = zoomScale >= zoomMax - 0.001;
+  };
+  img.addEventListener('load', function(){ if (zoomScale > 1) applyZoom(); });
+  // Change l'échelle en gardant le point (fx, fy) de l'image sous l'écran (x, y)
+  function zoomTo(s, x, y, fx, fy){
+    if (fx == null) { var r0 = img.getBoundingClientRect(); fx = r0.width ? (x - r0.left) / r0.width : .5; fy = r0.height ? (y - r0.top) / r0.height : .5; }
+    zoomScale = Math.max(1, Math.min(zoomMax, s)); applyZoom();
+    var r = img.getBoundingClientRect();
+    box.scrollLeft += (r.left + fx * r.width) - x;
+    box.scrollTop += (r.top + fy * r.height) - y;
+  }
+  var pz = null, raf = 0, lastMid = null, lastTap = null, tap = null, lastDbl = 0;
+  function mid(t){ return {x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1}; }
+  box.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2) {
+      e.preventDefault(); tap = null;
+      var m = mid(e.touches), r = img.getBoundingClientRect();
+      pz = {d: m.d, s: zoomScale, fx: r.width ? (m.x - r.left) / r.width : .5, fy: r.height ? (m.y - r.top) / r.height : .5};
+    } else if (e.touches.length === 1) {
+      tap = {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), moved: false};
+    }
+  }, {passive: false});
+  box.addEventListener('touchmove', function(e){
+    if (tap && e.touches.length === 1 && Math.hypot(e.touches[0].clientX - tap.x, e.touches[0].clientY - tap.y) > 12) tap.moved = true;
+    if (!pz || e.touches.length !== 2) return;
+    e.preventDefault();
+    lastMid = mid(e.touches);
+    if (raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; if (pz && lastMid) zoomTo(pz.s * lastMid.d / pz.d, lastMid.x, lastMid.y, pz.fx, pz.fy); });
+  }, {passive: false});
+  box.addEventListener('touchend', function(e){
+    if (e.touches.length < 2) { pz = null; lastMid = null; }
+    if (e.touches.length || !tap || tap.moved || Date.now() - tap.t > 300) { if (!e.touches.length) tap = null; return; }
+    var now = Date.now(), p = {x: tap.x, y: tap.y};
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 40) {
+      e.preventDefault(); lastDbl = now; lastTap = null; tap = null;
+      if (e.target === img || zoomScale > 1) dbl(p.x, p.y);
+      return;
+    }
+    lastTap = {x: p.x, y: p.y, t: now}; tap = null;
+  }, {passive: false});
+  function dbl(x, y){
+    if (zoomScale > 1.05) zoomTo(1, x, y);
+    else zoomTo(Math.min(2.5, zoomMax), x, y);
+  }
+  box.addEventListener('dblclick', function(e){ if (Date.now() - lastDbl < 600) return; e.preventDefault(); dbl(e.clientX, e.clientY); });
+  box.addEventListener('wheel', function(e){
+    if (!e.ctrlKey) return;
+    e.preventDefault(); zoomTo(zoomScale * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+  }, {passive: false});
+})();
 
 /* ---------- Démarrage ---------- */
 pSec = new SecCtl('p', 'psection', el.pfm, 'punit');
